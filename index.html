@@ -36,12 +36,6 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
   /* شريط المراجعة — للمالك فقط، يمسح قبل النشر */
-  .draftbar{background:#fffbe8;border-bottom:1px solid #ecdfa8;color:#6d5a1e;font-size:13px;line-height:1.65}
-  .draftbar .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:11px;padding-bottom:11px}
-  .draftbar b{display:block;font-size:13.5px}
-  .draftbar ul{margin:4px 0 0;padding-inline-start:17px}
-  .draftbar code{background:#f4ead0;padding:0 4px;border-radius:4px}
-  .draftbar button{margin-inline-start:auto;flex:none;background:none;border:1px solid #ddc98a;border-radius:8px;color:#6d5a1e;font:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
 
   /* ===== الهيدر ===== */
   .top{background:#fff;border-bottom:1px solid var(--line)}
@@ -169,25 +163,6 @@
 </style>
 </head>
 <body>
-
-<!-- ============================================================
-     شريط المراجعة — للمالك فقط. امسح البلوك ده كله قبل النشر.
-     ============================================================ -->
-<div class="draftbar" id="draftbar">
-  <div class="wrap">
-    <div>
-      <b>نسخة للمراجعة — مش جاهزة للنشر</b>
-      <ul>
-        <li>الدفع مش متفعّل: حط لينكات الدفع في <code>PAY_LINKS</code> جوه السكريبت تحت (PayPal أو جيت واي مصري).</li>
-        <li>حزم «موارد الأعمال» التلاتة لسه مش موجودة — معروضة هنا بـ«قيد التجهيز» وسعر مبدئي.</li>
-        <li>الديمو لسه على حساب alam-alden.github.io، وفيه اسم شخصي — لازم نسخة ديمو محايدة أو دومين للمتجر.</li>
-        <li>ديمو «متجر نيش» لسه ملف خاص (PRIVATE) — انشره Anyone with the link قبل النشر.</li>
-        <li>إيميل التواصل مؤقت (dxm9611+store@gmail.com) — الأفضل إيميل باسم المتجر.</li>
-      </ul>
-    </div>
-    <button type="button" onclick="document.getElementById('draftbar').remove()">إخفاء</button>
-  </div>
-</div>
 
 <header class="top">
   <div class="wrap">
