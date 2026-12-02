@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالبي — قوالب مواقع وموارد جاهزة</title>
+<meta name="description" content="قالبي: متجر قوالب مواقع عربية جاهزة، وحزم موارد لأصحاب المشاريع الصغيرة — فواتير، شيتات، وتصميمات. تدفع مرة واحدة والملفات ملكك.">
+<meta name="theme-color" content="#12141a">
+<style>
+  :root{
+    --ink:#12141a;
+    --ink-2:#4d525c;
+    --ink-3:#868c96;
+    --canvas:#f6f6f3;
+    --card:#ffffff;
+    --line:#e3e3de;
+    --line-2:#d3d3cd;
+    --accent:#1f4fff;
+    --accent-2:#123bd0;
+    --soft:#eef1ff;
+    --warm:#ff5a3c;
+    --warm-soft:#fff0ec;
+    --ok:#0f8a5f;
+    --ok-soft:#e8f6f0;
+    --r:12px;
+    --display:"Noto Sans Arabic","Segoe UI",Tahoma,-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--canvas);color:var(--ink);font-family:var(--display);
+    font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* شريط المراجعة — للمالك فقط، يمسح قبل النشر */
+  .draftbar{background:#fffbe8;border-bottom:1px solid #ecdfa8;color:#6d5a1e;font-size:13px;line-height:1.65}
+  .draftbar .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:11px;padding-bottom:11px}
+  .draftbar b{display:block;font-size:13.5px}
+  .draftbar ul{margin:4px 0 0;padding-inline-start:17px}
+  .draftbar code{background:#f4ead0;padding:0 4px;border-radius:4px}
+  .draftbar button{margin-inline-start:auto;flex:none;background:none;border:1px solid #ddc98a;border-radius:8px;color:#6d5a1e;font:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
+
+  /* ===== الهيدر ===== */
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:16px;padding-bottom:16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{font-size:25px;font-weight:800;letter-spacing:-.5px}
+  .brand .tag{font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .top nav{display:flex;gap:20px;font-size:14.5px;color:var(--ink-2)}
+  .top nav a{text-decoration:none}
+  .top nav a:hover{color:var(--accent)}
+
+  /* ===== الهيرو ===== */
+  .hero{padding:56px 0 20px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--accent-2);background:var(--soft);border-radius:999px;padding:5px 12px;margin:0 0 18px}
+  h1{font-size:clamp(30px,5.2vw,54px);line-height:1.22;font-weight:800;letter-spacing:-1px;margin:0 0 16px;max-width:20ch}
+  h1 .dim{color:var(--ink-3)}
+  .lede{font-size:18.5px;line-height:1.8;color:var(--ink-2);max-width:62ch;margin:0}
+  .rate{font-size:13.5px;color:var(--ink-3);margin:20px 0 0}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .tile{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .tile:hover{border-color:var(--line-2);transform:translateY(-1px)}
+  .tile .t-label{font-weight:700;font-size:17px}
+  .tile .t-sub{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+  .tile .t-count{font-size:13px;font-weight:700;color:var(--accent-2);background:var(--soft);border-radius:8px;padding:5px 10px;white-space:nowrap}
+
+  /* ===== أقسام ===== */
+  section{padding:46px 0}
+  .sec-label{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent-2);margin:0 0 8px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  h2{font-size:clamp(23px,3.2vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.5px;margin:0}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:15px;max-width:52ch}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+
+  /* ===== كارت باكدج ===== */
+  .pkg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;height:100%}
+  .pkg figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#eeece7;border-bottom:1px solid var(--line);position:relative}
+  .pkg figure img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .pkg .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:13px;flex:1}
+  .pkg .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pkg h3{font-size:20px;font-weight:800;line-height:1.4;margin:0;letter-spacing:-.3px}
+  .badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .badge.live{background:var(--ok-soft);color:var(--ok)}
+  .badge.soon{background:var(--warm-soft);color:#c23d22}
+  .pkg .for{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.65}
+  .price{display:flex;align-items:baseline;gap:9px;padding:11px 0;border-block:1px solid var(--line)}
+  .price .egp{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .price .usd{font-size:13.5px;color:var(--ink-3)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .chips li{font-size:12px;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .block h4{margin:0 0 5px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+  .block ul{margin:0;padding-inline-start:16px;font-size:14.5px;line-height:1.7}
+  .block ul li{margin-bottom:2px}
+  .pkg .demo{font-size:13px;color:var(--accent-2);text-decoration:none;align-self:flex-start;font-weight:600}
+  .pkg .demo:hover{text-decoration:underline}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;
+    border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;transition:opacity .15s ease;
+  }
+  .btn:hover{opacity:.86}
+  .btn.accent{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn.ghost:hover{border-color:var(--ink);opacity:1}
+  .pkg .body .btn{margin-top:auto;width:100%}
+  .paynote{font-size:12px;color:var(--ink-3);text-align:center;margin:0}
+
+  /* كارت موارد بدون صورة */
+  .pkg .cover{
+    aspect-ratio:16/10;border-bottom:1px solid var(--line);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:6px;background:
+      radial-gradient(120% 120% at 15% 10%, #ffffff 0%, #f0f1f5 45%, #e7e9f1 100%);
+  }
+  .pkg .cover .word{font-size:26px;font-weight:800;letter-spacing:-.5px;color:#2b3040}
+  .pkg .cover .sub{font-size:12.5px;color:#6b7280}
+
+  .addon{
+    margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:#fff;
+    padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  }
+  .addon h3{margin:0 0 3px;font-size:17px;font-weight:800}
+  .addon p{margin:0;color:var(--ink-2);font-size:14.5px;max-width:66ch}
+
+  /* ===== إزاي بيوصلك ===== */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--soft);color:var(--accent-2);font-size:13px;font-weight:800;margin-bottom:9px}
+  .steps h3{margin:0 0 5px;font-size:17px;font-weight:800}
+  .steps p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .caveat{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:var(--ink-2)}
+  .caveat b{color:var(--ink)}
+
+  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:24px}
+  .plain{list-style:none;margin:0;padding:0;font-size:15px}
+  .plain li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:flex-start}
+  .plain li::before{content:"—";color:var(--ink-3);flex:none}
+  .plain li:last-child{border-bottom:0}
+
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{cursor:pointer;font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--ink-3);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:9px 0 0;color:var(--ink-2);font-size:15px;max-width:70ch}
+
+  footer{background:#fff;border-top:1px solid var(--line);padding:30px 0 46px;margin-top:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
+  footer a{text-decoration:none;color:var(--accent-2);font-weight:600}
+  footer .fnote{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+
+  @media (max-width:920px){
+    .grid3{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .tiles{grid-template-columns:1fr}
+    .top nav{display:none}
+    .hero{padding:38px 0 12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     شريط المراجعة — للمالك فقط. امسح البلوك ده كله قبل النشر.
+     ============================================================ -->
+<div class="draftbar" id="draftbar">
+  <div class="wrap">
+    <div>
+      <b>نسخة للمراجعة — مش جاهزة للنشر</b>
+      <ul>
+        <li>الدفع مش متفعّل: حط لينكات الدفع في <code>PAY_LINKS</code> جوه السكريبت تحت (PayPal أو جيت واي مصري).</li>
+        <li>حزم «موارد الأعمال» التلاتة لسه مش موجودة — معروضة هنا بـ«قيد التجهيز» وسعر مبدئي.</li>
+        <li>الديمو لسه على حساب alam-alden.github.io، وفيه اسم شخصي — لازم نسخة ديمو محايدة أو دومين للمتجر.</li>
+        <li>ديمو «متجر نيش» لسه ملف خاص (PRIVATE) — انشره Anyone with the link قبل النشر.</li>
+        <li>إيميل التواصل مؤقت (dxm9611+store@gmail.com) — الأفضل إيميل باسم المتجر.</li>
+      </ul>
+    </div>
+    <button type="button" onclick="document.getElementById('draftbar').remove()">إخفاء</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">قالبي</span>
+      <span class="tag">قوالب وموارد جاهزة</span>
+    </div>
+    <nav>
+      <a href="#websites">قوالب المواقع</a>
+      <a href="#resources">موارد الأعمال</a>
+      <a href="#delivery">إزاي بيوصلك</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">عربي · RTL · بدون اشتراك</p>
+      <h1>قوالب مواقع وموارد جاهزة.<br><span class="dim">تشتريها النهارده، وتستخدمها النهارده.</span></h1>
+      <p class="lede">
+        قالبي متجر بسيط: قوالب مواقع عربية مبنية وشغالة فعلاً على النت، وحزم موارد جاهزة لأصحاب المشاريع الصغيرة —
+        فواتير، شيتات، وتصميمات. تدفع مرة واحدة، والملفات تبقى ملكك، من غير اشتراك ولا تجديد.
+      </p>
+      <p class="rate">الأسعار بالجنيه المصري. الدولار تحويل تقريبي بسعر <b>54 ج.م للدولار</b> (2 ديسمبر 2026).</p>
+
+      <div class="tiles">
+        <a class="tile" href="#websites">
+          <span>
+            <span class="t-label">قوالب مواقع</span>
+            <span class="t-sub">مواقع كاملة، جاهزة للنشر على أي هوست</span>
+          </span>
+          <span class="t-count">3 باكدجات</span>
+        </a>
+        <a class="tile" href="#resources">
+          <span>
+            <span class="t-label">موارد للأعمال</span>
+            <span class="t-sub">مستندات، شيتات، وتصميمات جاهزة</span>
+          </span>
+          <span class="t-count">3 حزم</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 01 · قوالب المواقع ===================== -->
+  <section id="websites">
+    <div class="wrap">
+      <p class="sec-label">01 — قوالب مواقع</p>
+      <div class="sec-head">
+        <h2>مواقع كاملة، بملفات مفتوحة</h2>
+        <p>كل باكدج صفحة واحدة بملفات ستاتيك: ترفعها على GitHub Pages أو أي هوست، وتستبدل البيانات ببياناتك. بدون سيرفر وبدون لوحة تحكم.</p>
+      </div>
+
+      <div class="grid3">
+
+        <article class="pkg">
+          <figure>
+            <img src="img/parts.png" alt="ديمو قالب متجر قطع الغيار: كتالوج بأسعار وأرقام قطع" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>متجر نيش</h3>
+              <span class="badge live">متاح</span>
+            </div>
+            <p class="for">لسلعة لها رقم أو مقاس: قطع غيار، عدد وأدوات، مستلزمات.</p>
+            <div class="price">
+              <span class="egp">1,900 ج.م</span>
+              <span class="usd">≈ 35 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>نسختان: قطع غيار + عدد</li>
+              <li>8 منتجات · 5 أقسام</li>
+              <li>بدون سيرفر</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>نسختان من نفس المحرك: <b>قطع غيار سيارات</b> و<b>عدد وأدوات</b>.</li>
+                <li>كتالوج 8 منتجات في 5 أقسام، بفلترة أقسام داخل الصفحة.</li>
+                <li>بحث برقم القطعة أو الاسم، أو بالمقاس في نسخة العدد.</li>
+                <li>كارت المنتج: صورة، سعر، رقم القطعة أو المقاس، الخامة، والضمان.</li>
+                <li>سلايدر صور، وقسم «إزاي تقرأ الكارت»، ودليل تعديل مكتوب.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>الصور، أسماء المنتجات، أرقام القطع أو المقاسات، الخامات، الأسعار، وأسماء الأقسام.</li>
+              </ul>
+            </div>
+            <a class="demo" href="https://files.instinct.com/891kpj4e2ktf" target="_blank" rel="noopener">افتح الديمو ↗</a>
+            <button class="btn" type="button" data-pay="w1">اشتري الباكدج</button>
+            <p class="paynote" data-note="w1"></p>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/store.png" alt="ديمو قالب متجر الملابس: كتالوج تصاميم وكارت منتج بمقاسات" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>متجر براند</h3>
+              <span class="badge live">متاح</span>
+            </div>
+            <p class="for">متجر ملابس أو براند: كتالوج تصاميم، كارت منتج، ومقاسات.</p>
+            <div class="price">
+              <span class="egp">3,500 ج.م</span>
+              <span class="usd">≈ 65 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>11 منتج</li>
+              <li>مقاسات S–XXL</li>
+              <li>يتثبّت على الموبايل</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>كتالوج 11 تصميم، كل واحد بكارت كامل: صورة كبيرة، وصف، خامة، قَصّة، وسعر.</li>
+                <li>اختيار مقاس داخل كارت المنتج (S · M · L · XL · XXL).</li>
+                <li>سلايدر صور، وقسم جاهز لشرح حالة الدفع للعميل.</li>
+                <li>مكان دفع جاهز لكل منتج — تحط فيه لينكك.</li>
+                <li>يتثبّت على شاشة الموبايل كتطبيق (manifest، وservice worker، وأيقونات).</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>الصور، أسماء التصميمات، الأوصاف، المقاسات، الأسعار، ولينكات السوشيال والإيميل.</li>
+              </ul>
+            </div>
+            <a class="demo" href="https://alam-alden.github.io/store/" target="_blank" rel="noopener">افتح الديمو ↗</a>
+            <button class="btn" type="button" data-pay="w2">اشتري الباكدج</button>
+            <p class="paynote" data-note="w2"></p>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/books-forum.png" alt="ديمو موقع المحتوى: كتاب الشهر وفورم اقتباس وفيد نقاش" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>موقع محتوى ومجتمع</h3>
+              <span class="badge live">متاح</span>
+            </div>
+            <p class="for">كروب قراءة أو منتدى: كتاب الشهر، اقتباسات برقم الصفحة، ونقاش تحتها.</p>
+            <div class="price">
+              <span class="egp">2,400 ج.م</span>
+              <span class="usd">≈ 44 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>3 اقتباسات جاهزة</li>
+              <li>فورم + فيد نقاش</li>
+              <li>بدون سيرفر</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>قسم كتاب الشهر: الغلاف، المؤلف، الفصول، عدد القرّاء، وسؤال النقاش.</li>
+                <li>فورم «شارك اقتباس»: اسم، رقم الصفحة، الاقتباس.</li>
+                <li>فيد نقاش: اقتباسات وردود ولايكات، بأسماء وألوان جاهزة.</li>
+                <li>كل الاقتباسات في قائمة واحدة أعلى الملف — تعدّلها من مكان واحد.</li>
+                <li>يتثبّت على الموبايل كتطبيق زي متجر البراند.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>الكتاب والفصول، أسماء الأعضاء، الاقتباسات والردود، وألوان البراند.</li>
+              </ul>
+            </div>
+            <a class="demo" href="https://alam-alden.github.io/books-forum/" target="_blank" rel="noopener">افتح الديمو ↗</a>
+            <button class="btn" type="button" data-pay="w3">اشتري الباكدج</button>
+            <p class="paynote" data-note="w3"></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="addon">
+        <div>
+          <h3>موقع وظائف — بالطلب</h3>
+          <p>ديمو رابع: بورد وظائف بفلترة بالدولة والمنطقة والتخصص، وفيه 2,029 إعلان من مصادر مفتوحة. مش بيتباع كقالب لأن البيانات تحتاج تحديث دوري، فبيتظبط على طلبك بسعر منفصل.</p>
+        </div>
+        <a class="btn ghost" href="https://alam-alden.github.io/jobs-site/" target="_blank" rel="noopener">شوف الديمو ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · موارد الأعمال ===================== -->
+  <section id="resources">
+    <div class="wrap">
+      <p class="sec-label">02 — موارد للأعمال</p>
+      <div class="sec-head">
+        <h2>حزم جاهزة تشغّل مشروعك من أول يوم</h2>
+        <p>ملفات تفتحها وتعدّلها على طول — Word وGoogle Docs وSheets وCanva. الحزم دي قيد التجهيز، والسعر المبدئي مكتوب، واللي يسجّل إيميله بيوصله أول ما تنزل.</p>
+      </div>
+
+      <div class="grid3">
+
+        <article class="pkg">
+          <div class="cover">
+            <span class="word">مستندات</span>
+            <span class="sub">فاتورة · عرض سعر · سند استلام · إيصال</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <h3>حزمة مستندات البيع</h3>
+              <span class="badge soon">قيد التجهيز</span>
+            </div>
+            <p class="for">أي حد بيبيع منتج أو خدمة ومحتاج مستندات مرتبة من أول يوم.</p>
+            <div class="price">
+              <span class="egp">450 ج.م</span>
+              <span class="usd">≈ 8 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>4 مستندات</li>
+              <li>Word + Google Docs</li>
+              <li>عربي RTL</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>فاتورة بضريبة أو بدون، وترقيم تلقائي جاهز.</li>
+                <li>عرض سعر بشروط دفع ومدة صلاحية.</li>
+                <li>سند استلام وإيصال دفع.</li>
+                <li>نسخة Word، ونسخة Google Docs، وPDF للمعاينة.</li>
+                <li>مكان للوجو وألوان النشاط، وخط عربي مقروء.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>اسم النشاط، السجل التجاري، اللوجو، شروط الدفع، ونسبة الضريبة.</li>
+              </ul>
+            </div>
+            <a class="btn ghost" href="mailto:dxm9611+store@gmail.com?subject=%D8%A8%D9%84%D9%91%D8%BA%D9%86%D9%8A%20%D8%B9%D9%86%20%D8%AD%D8%B2%D9%85%D8%A9%20%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9">بلّغني لما تجهز</a>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <div class="cover">
+            <span class="word">شيت</span>
+            <span class="sub">تكلفة · هامش ربح · مخزون</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <h3>شيت التكلفة والمخزون</h3>
+              <span class="badge soon">قيد التجهيز</span>
+            </div>
+            <p class="for">لمين بيبيع منتجات وعايز يعرف سعر البيع الصح ومخزونه فاضل منه كام.</p>
+            <div class="price">
+              <span class="egp">650 ج.م</span>
+              <span class="usd">≈ 12 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>شيت واحد</li>
+              <li>معادلات جاهزة</li>
+              <li>Google Sheets + Excel</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>خانة لكل صنف: سعر الشراء، الشحن، التكلفة الكلية.</li>
+                <li>هامش ربح تختاره، والشيت يحسب سعر البيع المقترح.</li>
+                <li>المخزون وتنبيه لوني لما الصنف يقرّب يخلص.</li>
+                <li>ملخص شهري: مبيعات، تكلفة، وربح.</li>
+                <li>بيانات تجريبية جاهزة تمسحها وتكتب بياناتك.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>أسماء الأصناف، أسعار الشراء، الكميات، ونسبة الهامش اللي تحبها.</li>
+              </ul>
+            </div>
+            <a class="btn ghost" href="mailto:dxm9611+store@gmail.com?subject=%D8%A8%D9%84%D9%91%D8%BA%D9%86%D9%8A%20%D8%B9%D9%86%20%D8%B4%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86">بلّغني لما تجهز</a>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <div class="cover">
+            <span class="word">تصميمات</span>
+            <span class="sub">بوستات · ستوريز · هوية بسيطة</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <h3>حزمة تصميمات سوشيال</h3>
+              <span class="badge soon">قيد التجهيز</span>
+            </div>
+            <p class="for">براند صغير عايز حساب مرتب من غير ما يدفع لمصمم كل بوست.</p>
+            <div class="price">
+              <span class="egp">900 ج.م</span>
+              <span class="usd">≈ 17 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>20 قالب</li>
+              <li>بوست + ستوري</li>
+              <li>Canva</li>
+            </ul>
+            <div class="block">
+              <h4>جواه إيه</h4>
+              <ul>
+                <li>20 قالب بوست وستوري بمقاسات إنستجرام.</li>
+                <li>قوالب للعروض، المنتجات الجديدة، وآراء العملاء.</li>
+                <li>3 باليتات ألوان وخطوط عربية مقترحة.</li>
+                <li>نسخة قابلة للتعديل على Canva بضغطة.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>اللي تستبدله</h4>
+              <ul>
+                <li>اللوجو، الألوان، النصوص، وصور المنتجات.</li>
+              </ul>
+            </div>
+            <a class="btn ghost" href="mailto:dxm9611+store@gmail.com?subject=%D8%A8%D9%84%D9%91%D8%BA%D9%86%D9%8A%20%D8%B9%D9%86%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84">بلّغني لما تجهز</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== إزاي بيوصلك ===================== -->
+  <section id="delivery">
+    <div class="wrap">
+      <p class="sec-label">التسليم</p>
+      <div class="sec-head">
+        <h2>إزاي بيوصلك</h2>
+        <p>ثلاث خطوات، بدون مكالمات ولا اجتماعات.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <h3>تدفع</h3>
+          <p>تختار الباكدج وتدفع من لينك الدفع اللي جنبه. السعر بالجنيه، والدولار تحويل تقريبي.</p>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <h3>يوصلك ملف مضغوط</h3>
+          <p>لينك تحميل على إيميلك: ملفات المنتج كاملة، ومعاها ملف اقرأني بخطوات النشر والتعديل.</p>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <h3>تستخدمه</h3>
+          <p>ترفع الملفات على GitHub Pages أو أي هوست، أو تفتح الشيت والمستندات على حسابك مباشرة.</p>
+        </li>
+      </ol>
+      <div class="caveat">
+        <b>التسليم:</b> كل المنتجات ملفات رقمية تُسلّم مرة واحدة، وبدون استرداد بعد التحميل — عشان كده الديمو مفتوح قبل الدفع.
+        أول نسخة من المتجر بتُسلّم بالإيميل خلال 24 ساعة من الدفع، ولما يبقى فيه بوابة بلينك تحميل تلقائي، اللينك هيوصلك في نفس اللحظة.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== تفاصيل ===================== -->
+  <section id="details">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="sec-label">قبل ما تشتري</p>
+          <h2 style="margin-bottom:12px">اللي مش داخل في السعر</h2>
+          <ul class="plain">
+            <li>الدومين (بيتأجر من أي مزوّد، تقريبًا 10 دولار في السنة).</li>
+            <li>الاستضافة — GitHub Pages مجاني، فمش لازم تدفع.</li>
+            <li>كتابة المحتوى أو تصوير المنتجات: بتاخد القالب وتحط محتواك.</li>
+            <li>لوحة تحكم أو سيرفر أو تسجيل دخول. القوالب ستاتيك بالتصميم.</li>
+            <li>تعديلات بعد التسليم. الشغل الزيادة بيتحسب لوحده.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="sec-label">الثقة</p>
+          <h2 style="margin-bottom:12px">ليه تثق إنه شغال</h2>
+          <ul class="plain">
+            <li>كل ديمو على الصفحة دي مفتوح على النت — افتحه من موبايلك قبل ما تدفع.</li>
+            <li>الملفات اللي بتاخدها هي نفس الملفات اللي شغالة في الديمو، مش نسخة مصغّرة.</li>
+            <li>مفيش اشتراك ولا تجديد: بتدفع مرة واحدة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== أسئلة ===================== -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="sec-label">أسئلة</p>
+      <h2 style="margin-bottom:16px">أسئلة بتتكرر</h2>
+      <div class="faq">
+        <details>
+          <summary>محتاج سيرفر أو شركة استضافة؟</summary>
+          <p>لأ. قوالب المواقع صفحات ستاتيك بتشتغل على GitHub Pages أو أي هوست عادي، بدون قاعدة بيانات. والموارد ملفات تفتحها على حسابك.</p>
+        </details>
+        <details>
+          <summary>أقدر أعدّل لوحدي وأنا مش مبرمج؟</summary>
+          <p>لو تعرف تفتح ملف HTML وتغيّر نص وصورة، أيوه. كل الأسماء والأسعار في مكان واحد أعلى الملف، ومعاها دليل مكتوب. ولو مش مرتاح، أي مبرمج يعدّله في نص ساعة.</p>
+        </details>
+        <details>
+          <summary>الدفع بيتم إزاي؟</summary>
+          <p>بلينك دفع آمن جنب كل منتج. بتدفع بالسعر المكتوب، وبيوصلك التحميل على إيميلك.</p>
+        </details>
+        <details>
+          <summary>القالب بيستقبل طلبات ودفع من العملاء؟</summary>
+          <p>لأ. القوالب تعرض المنتجات وتوصّل العميل لواتساب أو لينك دفع بتاعك. عربة شراء ودفع على الموقع محتاجين نسخة بسيرفر، ودي حاجة تانية.</p>
+        </details>
+        <details>
+          <summary>في استرداد للفلوس؟</summary>
+          <p>الملفات رقمية وتُسلّم مرة واحدة، فمفيش استرداد بعد التحميل. عشان كده الديمو مفتوح قبل الدفع — جرّبه الأول.</p>
+        </details>
+        <details>
+          <summary>عايز حاجة مش موجودة</summary>
+          <p>ابعتلنا، ولو ينفع نعملها كقالب أو على طلبك هنقولك السعر والوقت قبل ما نبدأ.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="font-weight:800;font-size:16px;color:var(--ink)">قالبي</div>
+      <div class="fnote">قوالب مواقع وموارد عربية جاهزة · الأسعار بالجنيه المصري</div>
+    </div>
+    <div>
+      <a href="mailto:dxm9611+store@gmail.com">dxm9611+store@gmail.com</a>
+      <div class="fnote">للطلب والأسئلة قبل الشراء</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   مكان لينك الدفع — المكان الوحيد اللي بيتغيّر قبل النشر.
+   حط لينك الدفع بتاع كل منتج بين علامتي التنصيص.
+   مثال PayPal: 'https://paypal.me/yourbrand/1900'
+   مثال بوابة مصرية: 'https://accept.paymob.com/api/acceptance/iframes/XXXX?payment_token=...'
+   فاضي = الزرار بيقول "الدفع لسه مش متفعّل" ومش بيفتح أي حاجة.
+   ============================================================ */
+var PAY_LINKS = {
+  w1: '',   /* متجر نيش — 1,900 ج.م */
+  w2: '',   /* متجر براند — 3,500 ج.م */
+  w3: ''    /* موقع محتوى — 2,400 ج.م */
+};
+
+document.querySelectorAll('[data-pay]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var key = btn.getAttribute('data-pay');
+    var link = (PAY_LINKS[key] || '').trim();
+    var note = document.querySelector('[data-note="' + key + '"]');
+    if (!link) {
+      if (note) note.textContent = 'الدفع لسه مش متفعّل على المنتج ده.';
+      return;
+    }
+    window.open(link, '_blank', 'noopener');
+  });
+});
+</script>
+
+</body>
+</html>
