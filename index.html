@@ -159,6 +159,19 @@
     .top nav{display:none}
     .hero{padding:36px 0 12px}
   }
+
+/* ===== قوالب بديمو مباشر ===== */
+.pkg .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pkg .cta .btn{flex:1 1 130px;text-align:center;justify-content:center}
+.pkg .cta .btn.ghost{background:transparent;border:1px solid var(--line,#e2dccd);color:inherit}
+.buy-box{margin-top:34px;padding:26px 22px;border:1px solid var(--line,#e2dccd);border-radius:18px;background:#fff}
+.buy-box h3{margin:0 0 6px;font-size:22px}
+.buy-box p{margin:0 0 16px;color:#5b6b78}
+.buy-form .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.buy-form input,.buy-form select{flex:1 1 200px;padding:12px 14px;border:1px solid var(--line,#e2dccd);border-radius:12px;font:inherit;background:#fbf8f2}
+.buy-form button{margin-top:4px}
+.buy-form .msg{margin:10px 0 0;font-weight:600}
+.buy-form .msg.err{color:#b3261e}
 </style>
 </head>
 <body>
@@ -205,6 +218,90 @@
           </span>
           <span class="t-count">3 حزم</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ready">
+    <div class="wrap">
+      <p class="sec-label">00 — قوالب بديمو مباشر</p>
+      <div class="sec-head">
+        <h2>جرّب القالب قبل ما تشتري</h2>
+        <p>كل قالب له ديمو شغّال على لينك مباشر — تفتحه، تجرّب الفلترة والفورم بنفسك، وبعدها تقرر. تدفع مرة واحدة، والملفات تبقى ملكك.</p>
+      </div>
+
+      <div class="grid3">
+
+        <article class="pkg">
+          <figure>
+            <img src="img/card-umrah.jpg" alt="قالب ميقات: برامج عمرة وحج بجدول رحلات وحاسبة تكلفة" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>ميقات — برامج عمرة وحج</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لشركة عمرة أو حج: جدول رحلات، برنامج يوم بيوم، وحاسبة تكلفة تحسب السعر قبل ما العميل يسأل.</p>
+            <div class="price">
+              <span class="egp">2,200 ج.م</span>
+              <span class="usd">≈ 40 دولار</span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>جدول برامج + حاسبة</li>
+              <li>برنامج يوم بيوم</li>
+              <li>طلب حجز بدون دفع</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/umrah-hajj/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="ميقات — برامج عمرة وحج">اشتري</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/card-travel.jpg" alt="قالب مسار: مكتب سفر وسياحة بباقات وأسعار وفلترة" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>مسار — مكتب سفر وسياحة</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لمكتب سفريات أو منظم رحلات: باقات بأسعارها، فلترة بالميزانية، وفورم عرض سعر يوصل على واتساب.</p>
+            <div class="price">
+              <span class="egp">السعر قريبًا</span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>5 باقات</li>
+              <li>فلترة فورية</li>
+              <li>فورم عرض سعر</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/travel-agency/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="مسار — مكتب سفر وسياحة">اشتري</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="buy-box" id="buy">
+        <h3>عايز القالب؟</h3>
+        <p>ابعت اسمك ووسيلة تواصل، وهنبعتلك لينك الدفع وملفات القالب على طول. مفيش دفع على الموقع.</p>
+        <form class="buy-form" id="buy-form" novalidate>
+          <div class="row">
+            <input type="text" id="b-name" name="name" placeholder="اسمك" required>
+            <input type="text" id="b-contact" name="contact" placeholder="إيميلك أو رقم واتساب" required>
+          </div>
+          <select id="b-item" name="item">
+            <option>ميقات — برامج عمرة وحج (2,200 ج.م)</option>
+            <option>مسار — مكتب سفر وسياحة</option>
+          </select>
+          <button class="btn" type="submit">ابعت الطلب</button>
+          <p class="msg" id="buy-msg" hidden></p>
+        </form>
       </div>
     </div>
   </section>
@@ -689,5 +786,34 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  var f = document.getElementById('buy-form');
+  if (!f) return;
+  var msg = document.getElementById('buy-msg');
+  var item = document.getElementById('b-item');
+  function say(t, kind){ msg.hidden=false; msg.textContent=t; msg.className='msg '+(kind||''); }
+  document.querySelectorAll('[data-buy]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var v = a.getAttribute('data-buy');
+      for (var i=0;i<item.options.length;i++){ if (item.options[i].text.indexOf(v.split(' — ')[0])===0) item.selectedIndex=i; }
+    });
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=document.getElementById('b-name').value.trim();
+    var contact=document.getElementById('b-contact').value.trim();
+    if(name.length<2){ say('اكتب اسمك.','err'); return; }
+    if(contact.length<5){ say('اكتب إيميل أو رقم واتساب صحيح.','err'); return; }
+    say('بنبعت طلبك…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:'5540ae43-bff3-4137-b36d-840a585f30c6',subject:'قالبي — طلب شراء: '+item.value,from_name:'قالبي',name:name,contact:contact,item:item.value,page:location.href})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j&&j.success){ f.reset(); say('وصلنا طلبك. هنبعتلك لينك الدفع وملفات القالب على نفس الوسيلة.','ok'); } else { say('حصلت مشكلة، جرّب تاني بعد شوية.','err'); } })
+      .catch(function(){ say('مفيش اتصال بالنت، جرّب تاني.','err'); });
+  });
+})();
+</script>
 </body>
 </html>
