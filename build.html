@@ -180,8 +180,11 @@
           <li>ملفات HTML/CSS جاهزة تنشرها بنفسك</li>
           <li>مولّد المتاجر (builder.html)</li>
         </ul>
-        <a class="btn" href="https://www.paypal.me/AlamAlden795/49USD" target="_blank" rel="noopener">ادفع $49 واطلب الحزمة</a>
-        <p class="note">بعد الدفع بنبعت لك ملفات الحزمة على وسيلة تواصل تكتبها في الطلب، في نفس اليوم.</p>
+        <form id="packForm" style="display:grid;gap:10px;margin-top:6px">
+          <div class="field"><label>وسيلة تواصل (واتساب أو بريد)</label><input name="contact" required placeholder="رقم واتساب أو بريد"></div>
+          <button class="btn" type="submit">اطلب الحزمة — $49</button>
+        </form>
+        <p class="note" id="packNote">بعد ما تبعت الطلب بيظهر لك زر الدفع، وبعد الدفع بنبعت لك ملفات الحزمة في نفس اليوم.</p>
       </div>
       <div class="card">
         <h3>قالب واحد</h3>
@@ -238,6 +241,15 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   }
   panel.classList.add("on");
   panel.scrollIntoView({behavior:"smooth", block:"center"});
+});
+document.getElementById("packForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target).entries());
+  if(!d.contact) return;
+  try{ await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({access_key:W3F_KEY, from_name:"قالبي — حزمة القوالب", subject:"طلب حزمة القوالب ($49)", "التواصل":d.contact, "المنتج":"حزمة القوالب الستة + المولّد ($49)"})}); }catch(err){}
+  const note=document.getElementById("packNote");
+  note.innerHTML = 'وصلنا طلبك. <a href="https://www.paypal.me/AlamAlden795/49USD" target="_blank" rel="noopener" style="color:#3f4ec0;font-weight:700">ادفع $49 عبر PayPal</a> وبعدها بنبعت الملفات في نفس اليوم.';
 });
 </script>
 </body>
