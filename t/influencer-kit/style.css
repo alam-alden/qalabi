@@ -275,3 +275,5 @@ small { font-size: .8em; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+.sample-flag { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border: 1px dashed var(--pink); border-radius: 999px; color: var(--pink); font-size: 13px; }
