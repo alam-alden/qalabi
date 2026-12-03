@@ -82,8 +82,8 @@
   .theme{display:flex;align-items:center;gap:9px;text-align:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 9px;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s}
   .theme:hover{border-color:var(--line-2)}
   .theme.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
-  .theme .sw{display:flex;gap:2px;flex:none}
-  .theme .sw i{display:block;width:9px;height:22px;border-radius:3px}
+  .theme .sw{display:flex;gap:3px;flex:none}
+  .theme .sw i{display:block;width:10px;height:24px;border-radius:4px}
   .theme .tn{display:block;font-size:13px;font-weight:700;line-height:1.3}
   .theme .td{display:block;font-size:10.5px;color:var(--ink-3);font-weight:500}
   /* منتجات تانية */
@@ -513,7 +513,8 @@ function pageCSS(v, t){
   + ".hero{display:grid;grid-template-columns:1.02fr 1fr;gap:32px;align-items:center;padding-block:34px 8px}"
   + ".media{border-radius:" + v.r + ";overflow:hidden;background:" + v.soft + ";border:1px solid " + v.line + ";box-shadow:" + v.shadow + ";aspect-ratio:4/3}"
   + ".media img{width:100%;height:100%;object-fit:cover}"
-  + ".media .ph{width:100%;height:100%;display:grid;place-items:center;font-family:" + v.disp + ";font-size:54px;font-weight:800;color:" + v.ink3 + ";background:linear-gradient(135deg," + v.soft + "," + v.card + ")}"
+  + ".media .ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg," + v.soft + "," + v.card + ")}"
+  + ".media .ph span{font-family:" + v.font + ";font-size:12.5px;font-weight:700;color:" + v.ink3 + ";border:1px dashed " + v.line + ";border-radius:999px;padding:7px 14px}"
   + ".info h1{font-family:" + v.disp + ";font-size:clamp(26px,4vw,38px);line-height:1.24;font-weight:800;letter-spacing:-.8px;margin:12px 0 10px}"
   + ".desc{margin:0;color:" + v.ink2 + ";font-size:16px;max-width:52ch}"
   + ".price{display:flex;align-items:baseline;gap:10px;margin:16px 0 2px;flex-wrap:wrap}"
@@ -601,7 +602,7 @@ function generate(){
 
   var media = state.image
     ? '<img src="' + esc(state.image) + '" alt="' + esc(pName) + '">'
-    : '<div class="ph" aria-hidden="true">' + esc(pName.slice(0,1)) + '</div>';
+    : '<div class="ph"><span>صورة المنتج</span></div>';
 
   var html = '';
   html += '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n';
