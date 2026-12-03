@@ -84,6 +84,12 @@
   .pkg .for{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.65}
   .price{display:flex;align-items:baseline;gap:9px;padding:11px 0;border-block:1px solid var(--line)}
   .price .egp{font-size:24px;font-weight:800;letter-spacing:-.5px}
+
+  .cur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+  .cur .cur-l{font-size:13.5px;color:var(--ink-3);margin-inline-end:4px}
+  .cur button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;cursor:pointer}
+  .cur button.on{background:var(--ink,#111);color:#fff;border-color:var(--ink,#111)}
+  .price .egp:empty{display:none}
   .price .usd{font-size:13.5px;color:var(--ink-3)}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
   .chips li{font-size:12px;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
@@ -201,7 +207,8 @@
         فواتير، شيتات، وتصميمات. بنجهّز الإطلاق دلوقتي: سجّل إيميلك تحت أي منتج، وبنبعتلك أول ما نفتح،
         وقبلها لينك ديمو حي تشوف الموقع شغال بعينك.
       </p>
-      <p class="rate">الأسعار بالجنيه المصري. الدولار تحويل تقريبي بسعر <b>54 ج.م للدولار</b> (2 ديسمبر 2026).</p>
+      <div class="cur" id="cur" role="group" aria-label="العملة"><span class="cur-l">العملة:</span> <button type="button" data-c="USD">USD</button><button type="button" data-c="EUR">EUR</button><button type="button" data-c="GBP">GBP</button><button type="button" data-c="AED">AED</button><button type="button" data-c="SAR">SAR</button><button type="button" data-c="EGP">EGP</button></div>
+      <p class="rate" id="rate-note"></p>
 
       <div class="tiles">
         <a class="tile" href="#websites">
@@ -243,8 +250,7 @@
             </div>
             <p class="for">لشركة عمرة أو حج: جدول رحلات، برنامج يوم بيوم، وحاسبة تكلفة تحسب السعر قبل ما العميل يسأل.</p>
             <div class="price">
-              <span class="egp">2,200 ج.م</span>
-              <span class="usd">≈ 40 دولار</span>
+              <span class="egp" data-egp="2200" data-usd="40"></span>
             </div>
             <ul class="chips">
               <li>صفحة واحدة</li>
@@ -270,8 +276,7 @@
             </div>
             <p class="for">لمكتب سفريات أو منظم رحلات: باقات بأسعارها، فلترة بالميزانية، وفورم عرض سعر.</p>
             <div class="price">
-              <span class="egp">1,800 ج.م</span>
-              <span class="usd">≈ 35 دولار</span>
+              <span class="egp" data-egp="1800" data-usd="35"></span>
             </div>
             <ul class="chips">
               <li>صفحة واحدة</li>
@@ -297,8 +302,8 @@
             <input type="text" id="b-contact" name="contact" placeholder="إيميلك أو رقم واتساب" required>
           </div>
           <select id="b-item" name="item">
-            <option>ميقات — برامج عمرة وحج (2,200 ج.م)</option>
-            <option>مسار — مكتب سفر وسياحة (1,800 ج.م)</option>
+            <option data-egp="2200" data-usd="40" data-n="ميقات — برامج عمرة وحج"></option>
+            <option data-egp="1800" data-usd="35" data-n="مسار — مكتب سفر وسياحة"></option>
           </select>
           <button class="btn" type="submit">ابعت الطلب</button>
           <p class="msg" id="buy-msg" hidden></p>
@@ -328,8 +333,7 @@
             </div>
             <p class="for">لسلعة لها رقم أو مقاس: قطع غيار، عدد وأدوات، مستلزمات.</p>
             <div class="price">
-              <span class="egp">1,900 ج.م</span>
-              <span class="usd">≈ 35 دولار</span>
+              <span class="egp" data-egp="1900" data-usd="35"></span>
             </div>
             <ul class="chips">
               <li>صفحة واحدة</li>
@@ -354,7 +358,7 @@
               </ul>
             </div>
 
-            <form class="int" data-pkg="متجر نيش — 1,900 ج.م" novalidate>
+            <form class="int" data-pkg="متجر نيش" novalidate>
               <p class="lead">المتجر يفتح قريبًا — سجّل إيميلك وهنبعتلك أول ما نفتح.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -377,8 +381,7 @@
             </div>
             <p class="for">متجر ملابس أو براند: كتالوج تصاميم، كارت منتج، ومقاسات.</p>
             <div class="price">
-              <span class="egp">3,500 ج.م</span>
-              <span class="usd">≈ 65 دولار</span>
+              <span class="egp" data-egp="3500" data-usd="65"></span>
             </div>
             <ul class="chips">
               <li>صفحة واحدة</li>
@@ -403,7 +406,7 @@
               </ul>
             </div>
 
-            <form class="int" data-pkg="متجر براند — 3,500 ج.م" novalidate>
+            <form class="int" data-pkg="متجر براند" novalidate>
               <p class="lead">المتجر يفتح قريبًا — سجّل إيميلك وهنبعتلك أول ما نفتح.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -426,8 +429,7 @@
             </div>
             <p class="for">كروب قراءة أو منتدى: كتاب الشهر، اقتباسات برقم الصفحة، ونقاش تحتها.</p>
             <div class="price">
-              <span class="egp">2,400 ج.م</span>
-              <span class="usd">≈ 44 دولار</span>
+              <span class="egp" data-egp="2400" data-usd="44"></span>
             </div>
             <ul class="chips">
               <li>صفحة واحدة</li>
@@ -452,7 +454,7 @@
               </ul>
             </div>
 
-            <form class="int" data-pkg="موقع محتوى ومجتمع — 2,400 ج.م" novalidate>
+            <form class="int" data-pkg="موقع محتوى ومجتمع" novalidate>
               <p class="lead">المتجر يفتح قريبًا — سجّل إيميلك وهنبعتلك أول ما نفتح.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -504,8 +506,7 @@
             </div>
             <p class="for">أي حد بيبيع منتج أو خدمة ومحتاج مستندات مرتبة من أول يوم.</p>
             <div class="price">
-              <span class="egp">450 ج.م</span>
-              <span class="usd">≈ 8 دولار</span>
+              <span class="egp" data-egp="450" data-usd="8"></span>
             </div>
             <ul class="chips">
               <li>4 مستندات</li>
@@ -522,7 +523,7 @@
                 <li>مكان للوجو وألوان النشاط، وخط عربي مقروء.</li>
               </ul>
             </div>
-            <form class="int" data-pkg="حزمة مستندات البيع — 450 ج.م" novalidate>
+            <form class="int" data-pkg="حزمة مستندات البيع" novalidate>
               <p class="lead">قيد التجهيز — سجّل إيميلك ونبلّغك أول ما تنزل.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -546,8 +547,7 @@
             </div>
             <p class="for">لمين بيبيع منتجات وعايز يعرف سعر البيع الصح ومخزونه فاضل منه كام.</p>
             <div class="price">
-              <span class="egp">650 ج.م</span>
-              <span class="usd">≈ 12 دولار</span>
+              <span class="egp" data-egp="650" data-usd="12"></span>
             </div>
             <ul class="chips">
               <li>شيت واحد</li>
@@ -564,7 +564,7 @@
                 <li>بيانات تجريبية جاهزة تمسحها وتكتب بياناتك.</li>
               </ul>
             </div>
-            <form class="int" data-pkg="شيت التكلفة والمخزون — 650 ج.م" novalidate>
+            <form class="int" data-pkg="شيت التكلفة والمخزون" novalidate>
               <p class="lead">قيد التجهيز — سجّل إيميلك ونبلّغك أول ما تنزل.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -588,8 +588,7 @@
             </div>
             <p class="for">براند صغير عايز حساب مرتب من غير ما يدفع لمصمم كل بوست.</p>
             <div class="price">
-              <span class="egp">900 ج.م</span>
-              <span class="usd">≈ 17 دولار</span>
+              <span class="egp" data-egp="900" data-usd="17"></span>
             </div>
             <ul class="chips">
               <li>20 قالب</li>
@@ -605,7 +604,7 @@
                 <li>نسخة قابلة للتعديل على Canva بضغطة.</li>
               </ul>
             </div>
-            <form class="int" data-pkg="حزمة تصميمات سوشيال — 900 ج.م" novalidate>
+            <form class="int" data-pkg="حزمة تصميمات سوشيال" novalidate>
               <p class="lead">قيد التجهيز — سجّل إيميلك ونبلّغك أول ما تنزل.</p>
               <div class="row">
                 <input type="email" name="email" placeholder="إيميلك" required>
@@ -720,7 +719,7 @@
   <div class="wrap">
     <div>
       <div style="font-weight:800;font-size:16px;color:var(--ink)">قالبي</div>
-      <div class="fnote">قوالب مواقع وموارد عربية جاهزة · الأسعار بالجنيه المصري</div>
+      <div class="fnote">قوالب مواقع وموارد عربية جاهزة</div>
     </div>
     <div class="fnote">© 2026 قالبي — كل الحقوق محفوظة</div>
   </div>
@@ -814,6 +813,34 @@
       .then(function(j){ if(j&&j.success){ f.reset(); say('وصلنا طلبك. هنبعتلك لينك الدفع وملفات القالب على نفس الوسيلة.','ok'); } else { say('حصلت مشكلة، جرّب تاني بعد شوية.','err'); } })
       .catch(function(){ say('مفيش اتصال بالنت، جرّب تاني.','err'); });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var R={USD:1,EUR:0.92,GBP:0.79,AED:3.67,SAR:3.75};
+  var SYM={USD:'$',EUR:'€',GBP:'£',AED:'AED ',SAR:'SAR '};
+  var cur=(function(){try{return localStorage.getItem('qalabi:cur')}catch(e){return null}})();
+  if(!cur||(!R[cur]&&cur!=='EGP')) cur='USD';
+  function fmt(egp,usd){
+    egp=Number(egp);usd=Number(usd);
+    if(cur==='EGP') return egp.toLocaleString('en-US')+' ج.م';
+    var v=Math.round(usd*R[cur]);
+    return SYM[cur]+v.toLocaleString('en-US');
+  }
+  function render(){
+    document.querySelectorAll('.egp[data-usd]').forEach(function(s){s.textContent=fmt(s.dataset.egp,s.dataset.usd);});
+    document.querySelectorAll('#b-item option[data-usd]').forEach(function(o){o.textContent=o.dataset.n+' ('+fmt(o.dataset.egp,o.dataset.usd)+')';});
+    document.querySelectorAll('article.pkg').forEach(function(a){
+      var f=a.querySelector('form.int'),p=a.querySelector('.egp[data-usd]');
+      if(f&&p){var nm=(f.getAttribute('data-name')||f.getAttribute('data-pkg')).split(' — ')[0];f.setAttribute('data-name',nm);f.setAttribute('data-pkg',nm+' — '+p.textContent+' ('+cur+')');}
+    });
+    document.querySelectorAll('#cur button').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur);});
+    var n=document.getElementById('rate-note');
+    if(n) n.textContent=cur==='USD'?'الأسعار بالدولار الأمريكي.':'الأسعار الأصلية بالدولار، وده عرض تقريبي بعملة '+cur+'.';
+  }
+  document.querySelectorAll('#cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;try{localStorage.setItem('qalabi:cur',cur)}catch(e){}render();});});
+  render();
 })();
 </script>
 </body>
