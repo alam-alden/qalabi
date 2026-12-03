@@ -260,3 +260,5 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+.sample-flag { display: inline-block; margin: 14px 0 8px; padding: 5px 12px; border: 1px dashed currentColor; border-radius: 999px; font-size: 13px; opacity: .85; }
