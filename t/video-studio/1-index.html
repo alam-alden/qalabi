@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>إطار — استوديو إنتاج فيديو</title>
+<meta name="description" content="إطار: استوديو إنتاج فيديو للإعلانات والأفلام القصيرة ومحتوى المنصات. سعر مكتوب، مدة تسليم واضحة، وطلب عرض سعر في دقيقة." />
+<meta name="theme-color" content="#0a0a0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d7ff3e' stroke-width='2'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23d7ff3e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker">
+  <div class="wrap ticker-row">
+    <p class="ticker-note">استوديو إنتاج فيديو · نعمل مع فرق في تسع دول · التسليم رقمي بالكامل</p>
+    <div class="ticker-right">
+      <label class="cur" for="cur">
+        <span>العملة</span>
+        <select id="cur" aria-label="اختيار العملة"></select>
+      </label>
+      <a class="ticker-mail" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </div>
+</div>
+
+<header class="head" id="top">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="إطار — أعلى الصفحة">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="8"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">إطار<small>استوديو إنتاج فيديو</small></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#reel">الأعمال</a>
+      <a href="#services">الخدمات</a>
+      <a href="#how">طريقة العمل</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#quote">عرض سعر</a>
+    </nav>
+    <a class="btn btn-acid" href="#quote">اطلب عرض سعر</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">فكرة · تصوير · مونتاج · تسليم</p>
+      <h1>نصنع الفيديو<br /><span class="hl">الذي يوقِف التمرير.</span></h1>
+      <p class="hero-sub">فريق واحد يتولّى الفكرة والسكربت والتصوير والمونتاج والتسليم، من أول جلسة موجز لحد النسخ النهائية لكل منصة. لا وسطاء بينك وبين من ينفّذ، ولا بنود تظهر في الفاتورة بعد الاتفاق.</p>
+      <div class="hero-actions">
+        <a class="btn btn-acid" href="#reel">شاهد الأعمال</a>
+        <a class="btn btn-line" href="#prices">الأسعار مكتوبة</a>
+      </div>
+    </div>
+    <ul class="hero-stats">
+      <li><b>120+</b><span>فيديو سلّمناه لفرق ومنتجات</span></li>
+      <li><b>9</b><span>أيام متوسط التسليم للفيلم القصير</span></li>
+      <li><b>3</b><span>مراجعات مشمولة في كل باقة</span></li>
+      <li><b>100%</b><span>تصوير ومونتاج داخلي، بدون تعاقد خارجي</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="reel">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">أعمال مختارة</p>
+        <h2>سبعة مشاريع، سبع مشاكل مختلفة</h2>
+      </div>
+      <p class="section-note">كل مشروع بدأ بسؤال واحد: ما الذي يجب أن يفعله المشاهد بعد ثلاثين ثانية؟ رتّب الأعمال بالتصنيف، وشاهد المدة والناتج.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="تصفية الأعمال بالتصنيف">
+      <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">الكل <span data-count="all"></span></button>
+      <button class="chip" type="button" data-filter="ads" aria-pressed="false">إعلانات <span data-count="ads"></span></button>
+      <button class="chip" type="button" data-filter="film" aria-pressed="false">أفلام <span data-count="film"></span></button>
+      <button class="chip" type="button" data-filter="motion" aria-pressed="false">موشن جرافيك <span data-count="motion"></span></button>
+      <button class="chip" type="button" data-filter="social" aria-pressed="false">محتوى منصات <span data-count="social"></span></button>
+    </div>
+
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+
+    <div class="reel" id="reel-grid">
+      <article class="card card-wide" data-cat="ads">
+        <div class="poster poster-1" aria-hidden="true"><span class="poster-num">01</span></div>
+        <div class="card-body">
+          <p class="card-cat">إعلان منتج · 0:45</p>
+          <h3>قهوة المرتفعات</h3>
+          <p>إعلان لعلامة قهوة مختصة. صوّرنا الحبيبة وهي تُحمّص في المصنع، والتسليم كان أربع نسخ عمودية وأفقية للمنصات.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="film">
+        <div class="poster poster-2" aria-hidden="true"><span class="poster-num">02</span></div>
+        <div class="card-body">
+          <p class="card-cat">فيلم قصير · 3:20</p>
+          <h3>خطوة أولى</h3>
+          <p>فيلم عن متدرّبين في مصنع أثاث. بلا تعليق صوتي، صوت الموقع فقط.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="motion">
+        <div class="poster poster-3" aria-hidden="true"><span class="poster-num">03</span></div>
+        <div class="card-body">
+          <p class="card-cat">موشن جرافيك · 1:10</p>
+          <h3>تطبيق مدار</h3>
+          <p>شرح الواجهة في موشن جرافيك بثمانية مشاهد، بصوت نسائي وترجمة مدمجة.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="film">
+        <div class="poster poster-4" aria-hidden="true"><span class="poster-num">04</span></div>
+        <div class="card-body">
+          <p class="card-cat">فيلم مؤسسي · 2:05</p>
+          <h3>ليلة في المصنع</h3>
+          <p>تصوير ليلة كاملة في خط إنتاج، بثلاث كاميرات وإضاءة ثابتة.</p>
+        </div>
+      </article>
+
+      <article class="card card-tall" data-cat="ads">
+        <div class="poster poster-5" aria-hidden="true"><span class="poster-num">05</span></div>
+        <div class="card-body">
+          <p class="card-cat">إعلان · 0:30</p>
+          <h3>عطر ثالث</h3>
+          <p>إعلان عمودي للإطلاق. ثلاثة مشاهد، إضاءة واحدة، وموسيقى مُرخّصة.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social">
+        <div class="poster poster-6" aria-hidden="true"><span class="poster-num">06</span></div>
+        <div class="card-body">
+          <p class="card-cat">سلسلة منصات · 0:58 للحلقة</p>
+          <h3>ثلاث دقائق مع</h3>
+          <p>اثنتا عشرة حلقة قصيرة، تصوير شهري في يوم واحد، وتقطيع للمنصات.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="motion">
+        <div class="poster poster-7" aria-hidden="true"><span class="poster-num">07</span></div>
+        <div class="card-body">
+          <p class="card-cat">موشن جرافيك · 1:30</p>
+          <h3>دليل المنتج</h3>
+          <p>فيديو تشغيل خطوة بخطوة، بترجمة عربية وإنجليزية على نسختين.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section services-section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">الخدمات</p>
+        <h2>أربع مراحل، مسؤولية واحدة</h2>
+      </div>
+      <p class="section-note">لا نسلّم نصف عمل: إما أن نمسك المشروع من الفكرة، أو لا نمسكه. هذا ما يجعل الجدول واقعيًا.</p>
+    </div>
+    <ol class="services">
+      <li><span class="srv-n">01</span><h3>الفكرة والسكربت</h3><p>جلسة موجز واحدة، ثم معالجة مكتوبة وسكربت بجدول تصوير. توافق عليه قبل أي تصوير.</p></li>
+      <li><span class="srv-n">02</span><h3>التصوير</h3><p>استوديو أو موقع. كاميرا أساسية وثانية احتياطية، وصوت منفصل بمسجّلين.</p></li>
+      <li><span class="srv-n">03</span><h3>المونتاج والصوت</h3><p>قصّة أولًا، ثم مؤثرات. تدقيق لون، وموسيقى مُرخّصة، وتعليق صوتي عند الطلب.</p></li>
+      <li><span class="srv-n">04</span><h3>التسليم</h3><p>نسخة أفقية وعمودية ومربعة، بترجمات وملفات مصدر مفتوحة عند الطلب.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section how-section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">طريقة العمل</p>
+        <h2>من الموجز للتسليم في تسعة أيام</h2>
+      </div>
+      <p class="section-note">الجدول يبدأ من يوم استلام الدفعة الأولى، لا من يوم الاتفاق الشفهي.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><b>اليوم 0</b><h3>موجز</h3><p>خمسة عشر دقيقة، ونخرج بقائمة قرارات لا بأسئلة.</p></div>
+      <div class="tl-item"><b>اليوم 1–2</b><h3>معالجة وسكربت</h3><p>نسخة واحدة للمراجعة، وتعديل واحد مشمول.</p></div>
+      <div class="tl-item"><b>اليوم 3–4</b><h3>تصوير</h3><p>يوم واحد غالبًا، ويومان للمشاريع متعددة المواقع.</p></div>
+      <div class="tl-item"><b>اليوم 5–8</b><h3>مونتاج</h3><p>نسخة أولى، ثم مراجعتان، ثم تدقيق لون وصوت.</p></div>
+      <div class="tl-item"><b>اليوم 9</b><h3>تسليم</h3><p>ملفات نهائية على رابط تحميل واحد، مع نسخ المنصات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section prices-section" id="prices">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">الأسعار</p>
+        <h2>ثلاث باقات، وسعر البداية مكتوب</h2>
+      </div>
+      <p class="section-note">الأسعار بالدولار كأساس، والتحويل للعملات تقريبي ويتحدّث من قائمة العملة أعلى الصفحة. أي بند خارج الباقة يُسعَّر كتابةً قبل البدء.</p>
+    </div>
+
+    <div class="packs">
+      <article class="pack">
+        <h3>فيديو واحد</h3>
+        <p class="pack-for">لإطلاق منتج أو حملة واحدة</p>
+        <p class="pack-price"><span class="price" data-usd="1800">1,800 $</span><small>يبدأ من</small></p>
+        <ul>
+          <li>فيديو حتى 60 ثانية</li>
+          <li>سكربت ولوحة مشاهد</li>
+          <li>يوم تصوير واحد</li>
+          <li>مراجعتان</li>
+          <li>ثلاث نسخ مقاسات</li>
+        </ul>
+        <a class="btn btn-line pack-cta" href="#quote" data-pack="single">اطلب هذه الباقة</a>
+      </article>
+
+      <article class="pack pack-best">
+        <span class="pack-tag">الأكثر طلبًا</span>
+        <h3>أربعة فيديوهات شهريًا</h3>
+        <p class="pack-for">لحساب ينشر بانتظام</p>
+        <p class="pack-price"><span class="price" data-usd="5400">5,400 $</span><small>شهريًا</small></p>
+        <ul>
+          <li>أربعة فيديوهات حتى 60 ثانية</li>
+          <li>يوم تصوير مجمّع واحد</li>
+          <li>سكربتات وتقطيع للمنصات</li>
+          <li>مراجعتان لكل فيديو</li>
+          <li>أولوية في جدول التسليم</li>
+        </ul>
+        <a class="btn btn-acid pack-cta" href="#quote" data-pack="monthly">اطلب هذه الباقة</a>
+      </article>
+
+      <article class="pack">
+        <h3>فيلم مؤسسي</h3>
+        <p class="pack-for">لتعريف بالشركة أو المصنع</p>
+        <p class="pack-price"><span class="price" data-usd="4200">4,200 $</span><small>يبدأ من</small></p>
+        <ul>
+          <li>فيلم من 2 إلى 4 دقائق</li>
+          <li>تصوير في موقعين</li>
+          <li>مقابلات وتعليق صوتي</li>
+          <li>ثلاث مراجعات</li>
+          <li>نسخة قصيرة للمنصات</li>
+        </ul>
+        <a class="btn btn-line pack-cta" href="#quote" data-pack="film">اطلب هذه الباقة</a>
+      </article>
+    </div>
+    <p class="pack-note">ما لا تشمله الباقات: تراخيص تصوير خاصة، ممثلون، وتصاريح مواقع. تُسعَّر منفصلة وتُكتب في العرض قبل البدء.</p>
+  </div>
+</section>
+
+<section class="section quote-section" id="quote">
+  <div class="wrap quote-grid">
+    <div class="quote-copy">
+      <p class="eyebrow">عرض سعر</p>
+      <h2>ستة حقول، ورد خلال يوم عمل</h2>
+      <p>اكتب ما يكفي لنفهم المشكلة، لا أكثر. لو المشروع لا يناسبنا، نقول ذلك في الرد نفسه ونرشّح من يناسبه.</p>
+      <ul class="quote-points">
+        <li>الرد يشمل سعرًا نهائيًا وجدولًا، لا «حسب الطلب».</li>
+        <li>لا نطلب دفعة قبل اعتماد السكربت.</li>
+        <li>الملفات المصدر تبقى لك بعد التسليم.</li>
+      </ul>
+      <p class="quote-demo">هذا نموذج تجريبي: الطلب يُتحقَّق منه ويظهر لك ملخصه، ولا يُرسل لأي خدمة حتى تضع رابط الإرسال في <code>app.js</code>.</p>
+    </div>
+
+    <form class="quote-form" id="quote-form" novalidate>
+      <div class="field">
+        <label for="q-name">الاسم</label>
+        <input id="q-name" name="name" type="text" autocomplete="name" placeholder="الاسم الكامل" />
+        <p class="err" id="err-q-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="q-brand">الشركة أو البراند</label>
+        <input id="q-brand" name="brand" type="text" autocomplete="organization" placeholder="اسم الجهة" />
+        <p class="err" id="err-q-brand" hidden></p>
+      </div>
+      <div class="field">
+        <label for="q-email">البريد الإلكتروني</label>
+        <input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@company.com" />
+        <p class="err" id="err-q-email" hidden></p>
+      </div>
+      <div class="field">
+        <label for="q-phone">رقم الواتساب <small>(أي دولة، مع كود الدولة)</small></label>
+        <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+00 000 000 0000" />
+        <p class="err" id="err-q-phone" hidden></p>
+      </div>
+      <div class="field">
+        <label for="q-type">نوع المشروع</label>
+        <select id="q-type" name="type">
+          <option value="">اختر النوع</option>
+          <option value="single">فيديو واحد — حتى 60 ثانية</option>
+          <option value="monthly">باقة شهرية — أربعة فيديوهات</option>
+          <option value="film">فيلم مؤسسي — 2 إلى 4 دقائق</option>
+          <option value="motion">موشن جرافيك</option>
+          <option value="other">شيء آخر</option>
+        </select>
+        <p class="err" id="err-q-type" hidden></p>
+      </div>
+      <div class="field">
+        <label for="q-date">تاريخ التسليم المطلوب</label>
+        <input id="q-date" name="date" type="date" />
+        <p class="err" id="err-q-date" hidden></p>
+      </div>
+      <div class="field field-wide">
+        <label for="q-brief">المشروع في سطرين</label>
+        <textarea id="q-brief" name="brief" rows="4" placeholder="ما الذي تبيعه، ولمن، وما الذي يجب أن يفعله المشاهد بعد المشاهدة؟"></textarea>
+        <p class="err" id="err-q-brief" hidden></p>
+      </div>
+      <button class="btn btn-acid form-submit" type="submit">أرسل الطلب</button>
+      <div class="form-done" id="form-done" hidden aria-live="polite">
+        <p class="done-title" id="done-title"></p>
+        <p class="done-sub" id="done-sub"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section faq-section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">أسئلة</p>
+        <h2>ما يُسأل قبل التوقيع</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details><summary>هل تعملون عن بعد؟</summary><p>نعم في معظم المشاريع: الموجز والسكربت والمراجعات تجري عن بعد، ونأتي للتصوير في موقعك عند الحاجة. تكلفة السفر تُكتب في العرض منفصلة.</p></details>
+      <details><summary>من يملك الملفات المصدر؟</summary><p>أنت، بعد سداد كامل المبلغ. نسخة المشروع النهائية تُسلَّم مع كل باقة، والملفات المصدر (project files) تُسلَّم عند طلبها.</p></details>
+      <details><summary>كم مراجعة مشمولة؟</summary><p>مراجعتان في الباقات القصيرة، وثلاث في الفيلم المؤسسي. المراجعة تعني تعديلًا واحدًا مجمّعًا، لا تعديلات متفرقة على مدى أسبوع.</p></details>
+      <details><summary>هل الموسيقى مرخّصة؟</summary><p>نعم. نستخدم مكتبات مرخّصة تجاريًا، ونسلّمك رقم الترخيص مع الملف. الموسيقى المطلوبة باسم فنان معيّن تُسعَّر منفصلة.</p></details>
+      <details><summary>ماذا لو تأخّر التصوير؟</summary><p>لو التأخير من طرفنا، يُمدَّد الجدول دون تكلفة إضافية. لو من طرفك، يُعاد ترتيب يوم التصوير مرة واحدة بلا رسوم، وما بعده بحسب توفر الجدول.</p></details>
+      <details><summary>هل تصوّرون بالهاتف؟</summary><p>نعم في محتوى المنصات، بشرط إضاءة وصوت منفصلين. الفرق بين فيديو هاتف جيد وفيديو هاتف رديء هو الصوت غالبًا، وليس الكاميرا.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-name">إطار</p>
+      <p class="foot-desc">استوديو إنتاج فيديو: إعلانات، أفلام قصيرة، ومحتوى منصات.</p>
+    </div>
+    <div>
+      <h3>تواصل</h3>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p>واتساب: <a href="#quote">عبر نموذج العرض</a></p>
+    </div>
+    <div>
+      <h3>روابط</h3>
+      <p><a href="#reel">الأعمال</a></p>
+      <p><a href="#prices">الأسعار</a></p>
+      <p><a href="#faq">الأسئلة</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>هذا موقع ديمو لقالب جاهز. الأسماء والأعمال والأسعار أمثلة للعرض، وليست عروضًا حقيقية.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
