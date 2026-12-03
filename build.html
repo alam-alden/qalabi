@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب موقع — قالبي</title>
+<meta name="description" content="نبني لك موقع عربي جاهز: صفحة واحدة، متجر، أو موقع كامل. أسعار واضحة، ديمو حي لكل نموذج، والطلب من النموذج.">
+<meta name="theme-color" content="#12141a">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<style>
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-ar-400.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(brand/fonts/plex-ar-700.woff2) format("woff2")}
+  :root{--ink:#12141a;--ink-2:#4d525c;--ink-3:#868c96;--canvas:#f6f6f3;--card:#fff;--line:#e3e3de;--accent:#3f4ec0;--soft:#edeefa;--ok:#0f8a5f;--ok-soft:#e8f6f0;--warm:#ff5a3c;--r:12px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);background:rgba(246,246,243,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+  header .bar{display:flex;align-items:center;gap:16px;height:64px}
+  .logo{font-weight:700;font-size:20px}
+  .logo b{color:var(--accent)}
+  nav{margin-inline-start:auto;display:flex;gap:16px;font-size:15px;color:var(--ink-2)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .hero{padding:64px 0 40px}
+  .kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.5px}
+  h1{font-size:clamp(28px,4.6vw,46px);line-height:1.3;margin:10px 0 14px}
+  .lead{color:var(--ink-2);max-width:640px;font-size:17.5px}
+  section{padding:44px 0}
+  h2{font-size:26px;margin:0 0 18px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .price{font-size:30px;font-weight:700;color:var(--accent);margin:8px 0}
+  .price small{font-size:14px;color:var(--ink-3);font-weight:400}
+  ul{margin:8px 0 0;padding-inline-start:18px;color:var(--ink-2);font-size:15px}
+  .site{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:block}
+  .site:hover{border-color:var(--accent)}
+  .site b{display:block;font-size:15.5px}
+  .site span{color:var(--ink-3);font-size:13.5px}
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .field{display:grid;gap:6px;margin-bottom:12px}
+  label{font-size:14px;color:var(--ink-2)}
+  input,select,textarea{font-family:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(63,78,192,.3);border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pay{display:none;background:var(--ok-soft);border:1px solid #bfe6d6;border-radius:14px;padding:20px;margin-top:16px}
+  .pay.on{display:block}
+  .note{font-size:14px;color:var(--ink-3)}
+  .foot{border-top:1px solid var(--line);padding:30px 0;color:var(--ink-3);font-size:14px}
+  @media(max-width:760px){nav{display:none}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html">قالبي<b>.</b></a>
+  <nav>
+    <a href="index.html">القوالب</a>
+    <a href="#portfolio">مواقع عملناها</a>
+    <a href="#packages">الأسعار</a>
+    <a href="#order">اطلب</a>
+    <a href="#pack">حزمة القوالب</a>
+  </nav>
+  <a class="btn" href="#order">اطلب موقع</a>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">خدمة تنفيذ</div>
+  <h1>نبني لك الموقع، مش بس القالب</h1>
+  <p class="lead">تختار الباقة، تبعت طلبك، وبنبني وننشر الموقع على رابط يشتغل من أول يوم. كل المواقع اللي تحت منشورة وشغالة فعلاً — افتح أي واحد وشوفه بنفسك.</p>
+  <p><a class="btn" href="#order">اطلب موقعك</a> <a class="btn ghost" href="#packages">شوف الأسعار</a></p>
+</div>
+
+<section id="portfolio">
+  <div class="wrap">
+    <h2>مواقع منشورة فعلاً</h2>
+    <div class="grid g4">
+      <a class="site" href="https://qalabi.github.io/jobs-site/" target="_blank" rel="noopener"><b>موقع وظائف</b><span>تجميع إعلانات من مصادر مفتوحة، واجهة بحث وفلترة</span></a>
+      <a class="site" href="https://qalabi.github.io/clinic-directory-arab/" target="_blank" rel="noopener"><b>دليل عيادات عربي</b><span>دليل بالدول العربية، عربي/إنجليزي، خريطة</span></a>
+      <a class="site" href="https://qalabi.github.io/invoice-check/" target="_blank" rel="noopener"><b>فحص فواتير</b><span>أداة مراجعة فواتير إلكترونية لمكاتب المحاسبة</span></a>
+      <a class="site" href="https://qalabi.github.io/capontra-site/" target="_blank" rel="noopener"><b>كابونترا</b><span>موقع تعريفي لمشروع يربط مستثمرين ومؤسسين</span></a>
+      <a class="site" href="https://qalabi.github.io/books-forum/" target="_blank" rel="noopener"><b>منتدى كتب</b><span>منشورات ومنتدى لكل كتاب</span></a>
+      <a class="site" href="https://qalabi.github.io/channel-frequencies/" target="_blank" rel="noopener"><b>ترددات القنوات</b><span>قاعدة ترددات محدّثة من مصدر عام</span></a>
+      <a class="site" href="https://qalabi.github.io/qalabi/t/umrah-hajj/" target="_blank" rel="noopener"><b>قالب ميقات</b><span>ديمو حي لبرامج عمرة وحج</span></a>
+      <a class="site" href="https://qalabi.github.io/qalabi/t/travel-agency/" target="_blank" rel="noopener"><b>قالب مسار</b><span>ديمو حي لمكتب سفر وسياحة</span></a>
+    </div>
+    <p class="note" style="margin-top:14px">كل الروابط دي مواقع حقيقية منشورة، مفيش صور موكاب ولا أرقام عملاء.</p>
+  </div>
+</section>
+
+<section id="packages" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>الباقات</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3>صفحة واحدة</h3>
+        <div class="price">$79 <small>مرة واحدة</small></div>
+        <ul>
+          <li>صفحة هبوط عربية (أو إنجليزي) بتصميم من قوالبنا</li>
+          <li>نموذج تواصل يوصلك على بريدك</li>
+          <li>نشر على رابط يشتغل + ملفات الكود لك</li>
+          <li>تعديل واحد بعد المراجعة</li>
+        </ul>
+        <p class="note">التسليم الأول: ١–٣ أيام عمل</p>
+      </div>
+      <div class="card" style="border-color:var(--accent)">
+        <h3>متجر صغير</h3>
+        <div class="price">$249 <small>مرة واحدة</small></div>
+        <ul>
+          <li>حتى ١٠ منتجات بصورك وأسعارك</li>
+          <li>سلة وصفحة إتمام طلب</li>
+          <li>مسار دفع PayPal، أو رابط دفع تحدده أنت</li>
+          <li>صفحات الشحن والاسترجاع</li>
+          <li>تعديلين بعد المراجعة</li>
+        </ul>
+        <p class="note">التسليم الأول: ٣–٥ أيام عمل</p>
+      </div>
+      <div class="card">
+        <h3>موقع كامل</h3>
+        <div class="price">$399 <small>مرة واحدة</small></div>
+        <ul>
+          <li>عدة صفحات + مدونة أو قسم وظائف</li>
+          <li>بحث وفلترة، ونسخة إنجليزي إن احتجت</li>
+          <li>ربط نطاقك الخاص (لو عندك نطاق)</li>
+          <li>دليل استخدام بالعربي</li>
+          <li>تعديلين بعد المراجعة</li>
+        </ul>
+        <p class="note">التسليم الأول: ٤–٧ أيام عمل</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">الأسعار بالدولار الأمريكي، والدفع عبر PayPal. مفيش اشتراك شهري ومفيش رسوم مخفية. الاستضافة على GitHub Pages مجانية؛ لو عندك نطاق خاص بتتحمل سعره من مزوّد النطاقات.</p>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2>اطلب موقع</h2>
+    <div class="formbox">
+      <form id="orderForm" novalidate>
+        <div class="two">
+          <div class="field"><label>اسمك</label><input name="name" required></div>
+          <div class="field"><label>وسيلة تواصل (واتساب أو بريد)</label><input name="contact" required placeholder="رقم واتساب أو بريد"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>نوع النشاط</label><input name="business" placeholder="مثال: مكتب محاسبة، عيادة، متجر ملابس"></div>
+          <div class="field"><label>الباقة</label>
+            <select name="package" id="pkg">
+              <option value="صفحة واحدة|79">صفحة واحدة — $79</option>
+              <option value="متجر صغير|249">متجر صغير — $249</option>
+              <option value="موقع كامل|399">موقع كامل — $399</option>
+              <option value="مش عارف|0">مش عارف — اقترح عليّ</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>إيه اللي محتاجه بالظبط؟</label><textarea name="details" rows="4" placeholder="الصفحات، الشكل، أي مواقع بتحبها، وهل عندك نطاق أو شعار"></textarea></div>
+        <button class="btn" type="submit" id="sendBtn">ابعت الطلب</button>
+        <p class="note">بالضغط على ابعت، بيوصلنا طلبك على البريد. مفيش دفع في الخطوة دي.</p>
+      </form>
+      <div class="pay" id="payPanel">
+        <h3 style="margin:0 0 6px">وصلنا طلبك</h3>
+        <p id="payText" style="margin:0 0 14px;color:var(--ink-2)"></p>
+        <a class="btn" id="payLink" href="https://www.paypal.me/AlamAlden795" target="_blank" rel="noopener">ادفع العربون عبر PayPal</a>
+        <p class="note" style="margin-top:12px">العربون ٥٠٪، والباقي بعد ما تشوف النسخة الأولى. لو الباقة "مش عارف"، ابعت الطلب وبنسعر لك الأول قبل أي دفع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pack" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>أو خد القوالب وابنِ بنفسك</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3>حزمة القوالب الستة</h3>
+        <div class="price">$49 <small>مرة واحدة</small></div>
+        <ul>
+          <li>٦ قوالب: عمرة وحج، سفر وسياحة، استوديو فيديو، حاسبة أسعار فيديو، مصنع محتوى، ملف إعلامي</li>
+          <li>ملفات HTML/CSS جاهزة تنشرها بنفسك</li>
+          <li>مولّد المتاجر (builder.html)</li>
+        </ul>
+        <a class="btn" href="https://www.paypal.me/AlamAlden795/49USD" target="_blank" rel="noopener">ادفع $49 واطلب الحزمة</a>
+        <p class="note">بعد الدفع بنبعت لك ملفات الحزمة على وسيلة تواصل تكتبها في الطلب، في نفس اليوم.</p>
+      </div>
+      <div class="card">
+        <h3>قالب واحد</h3>
+        <div class="price">$19 <small>للقاب</small></div>
+        <ul>
+          <li>اختار أي قالب من الستة</li>
+          <li>ملفات HTML/CSS + دليل تعديل مختصر</li>
+        </ul>
+        <a class="btn ghost" href="https://www.paypal.me/AlamAlden795/19USD" target="_blank" rel="noopener">ادفع $19</a>
+        <p class="note">اكتب اسم القالب في الطلب اللي تحت.</p>
+      </div>
+      <div class="card">
+        <h3>طلب مخصص</h3>
+        <div class="price">حسب الشغل</div>
+        <p class="note">لو محتاج حاجة مش من الباقات، ابعت الطلب وبنرد بسعر وموعد قبل أي دفع.</p>
+        <a class="btn ghost" href="#order">ابعت طلب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><div class="wrap">
+  قالبي — قوالب وموارد جاهزة. <a href="index.html">رجوع للكتالوج</a>
+  <div class="note" style="margin-top:8px">الأسعار بالدولار الأمريكي. الدفع عبر PayPal. مفيش وعود بنتائج مبيعات أو أرباح — بنسلّم موقع شغال والنتائج بتعتمد على السوق والتسويق.</div>
+</div></div>
+
+<script>
+const W3F_KEY = "5540ae43-bff3-4137-b36d-840a585f30c6";
+document.getElementById("orderForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const f = e.target;
+  const data = Object.fromEntries(new FormData(f).entries());
+  if(!data.name || !data.contact){ alert("اكتب الاسم ووسيلة تواصل"); return; }
+  const [pkgName, pkgPrice] = (data.package||"|0").split("|");
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true; btn.textContent = "بنبعت...";
+  const payload = {
+    access_key: W3F_KEY, from_name: "قالبي — طلب موقع",
+    subject: `طلب موقع: ${pkgName} — ${data.name}`,
+    "الاسم": data.name, "التواصل": data.contact, "النشاط": data.business || "-",
+    "الباقة": pkgName + (pkgPrice>0 ? ` ($${pkgPrice})` : ""), "التفاصيل": data.details || "-"
+  };
+  try{ await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)}); }catch(err){}
+  btn.disabled = false; btn.textContent = "ابعت الطلب";
+  const panel = document.getElementById("payPanel");
+  const txt = document.getElementById("payText");
+  if(pkgPrice > 0){
+    const dep = (pkgPrice*0.5).toFixed(2).replace(/\.00$/,"");
+    document.getElementById("payLink").href = `https://www.paypal.me/AlamAlden795/${dep}USD`;
+    txt.textContent = `عربون ${pkgName}: $${dep} من $${pkgPrice}. لو غيرت الباقة بعد المراجعة، بنعدّل الفرق.`;
+  } else {
+    document.getElementById("payLink").style.display = "none";
+    txt.textContent = "هنراجع الطلب ونرد عليك بسعر وموعد قبل أي دفع.";
+  }
+  panel.classList.add("on");
+  panel.scrollIntoView({behavior:"smooth", block:"center"});
+});
+</script>
+</body>
+</html>
