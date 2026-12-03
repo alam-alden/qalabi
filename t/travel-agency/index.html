@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>مسار — مكتب سفر وسياحة</title>
-<meta name="description" content="مسار: مكتب سفر وسياحة. باقات بحر وصحراء وآثار ورحلات خارج مصر، بأسعار واضحة وميعاد محدد، وطلب عرض سعر في دقيقة." />
+<meta name="description" content="مسار: مكتب سفر وسياحة. باقات بحر ومدن حول العالم، بأسعار واضحة وميعاد محدد، وطلب عرض سعر في دقيقة." />
 <meta name="theme-color" content="#0f2b3d" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2b3d'/%3E%3Cpath d='M6 17h5l3.5-8 4.5 15 3-7h4' fill='none' stroke='%23e07a3f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="style.css" />
@@ -30,12 +30,12 @@
 </header>
 
 <section class="hero">
-  <img class="hero-img" src="img/hero.jpg" alt="شاطئ على البحر الأحمر وقت الغروب" />
+  <img class="hero-img" src="img/hero.jpg" alt="شاطئ على البحر وقت الغروب" />
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <p class="eyebrow">مكتب مرخّص · القاهرة</p>
+    <p class="eyebrow">مكتب مرخّص · رحلات حول العالم</p>
     <h1>رحلات مدروسة، مش مجرد حجز.</h1>
-    <p class="hero-sub">باقات بحر وصحراء وآثار ورحلات خارج مصر — بسعر واضح من أول مكالمة، وميعاد مكتوب، ومندوب معاك على الأرض من المطار للمطار.</p>
+    <p class="hero-sub">باقات بحر ومدن من حول العالم — بسعر واضح من أول مكالمة، وميعاد مكتوب، ومندوب معاك على الأرض من المطار للمطار.</p>
     <div class="hero-actions">
       <a class="btn solid" href="#packages">شوف الباقات</a>
       <a class="btn ghost" href="#request">كلّمنا واعرف سعرك</a>
@@ -56,9 +56,7 @@
       <select id="f-type">
         <option value="all">كل الأنواع</option>
         <option value="sea">بحر</option>
-        <option value="desert">صحراء</option>
-        <option value="history">آثار</option>
-        <option value="abroad">خارج مصر</option>
+        <option value="city">مدن</option>
       </select>
     </div>
     <div class="search-field">
@@ -75,9 +73,9 @@
       <label for="f-budget">أقصى سعر للفرد</label>
       <select id="f-budget">
         <option value="999999">أي سعر</option>
-        <option value="5000">لحد 5,000 ج.م</option>
-        <option value="8000">لحد 8,000 ج.م</option>
-        <option value="12000">لحد 12,000 ج.م</option>
+        <option value="500">لحد $500</option>
+        <option value="800">لحد $800</option>
+        <option value="1200">لحد $1,200</option>
       </select>
     </div>
     <button class="btn solid search-go" type="submit">دوّر على باقة</button>
@@ -98,9 +96,7 @@
       <div class="chips" id="chips" role="group" aria-label="تصفية الباقات">
         <button class="chip is-on" data-type="all" type="button">كل الأنواع</button>
         <button class="chip" data-type="sea" type="button">بحر</button>
-        <button class="chip" data-type="desert" type="button">صحراء</button>
-        <button class="chip" data-type="history" type="button">آثار</button>
-        <button class="chip" data-type="abroad" type="button">خارج مصر</button>
+        <button class="chip" data-type="city" type="button">مدن</button>
       </div>
 
       <div class="grid-packages" id="package-grid"></div>
@@ -118,30 +114,9 @@
         <p class="section-note">مش بنبيعك اسم مكان. بنبيعك معرفة بالمكان: إمتى تروح، فين تنام، وإيه اللي يستاهل وقتك.</p>
       </div>
       <div class="grid-places">
-        <article class="place">
-          <img src="img/dahab.jpg" alt="لاجون دهب والبحر الفيروزي" loading="lazy" />
-          <div class="place-body">
-            <h3>دهب</h3>
-            <p>أرخص بحر في مصر وأنضفه. بننزّلك في منطقة اللاجون بعيد عن الزحمة، والغطس من الشاطئ مباشرة.</p>
-            <span class="tag">أفضل وقت: مارس – مايو</span>
-          </div>
-        </article>
-        <article class="place">
-          <img src="img/siwa.jpg" alt="واحة سيوة وبحيرة الملح" loading="lazy" />
-          <div class="place-body">
-            <h3>سيوة</h3>
-            <p>صحراء ونخيل وبحيرات ملح. رحلة هادية لمحبي المشي والسفاري، والليل فيها أحلى من النهار.</p>
-            <span class="tag">أفضل وقت: أكتوبر – مارس</span>
-          </div>
-        </article>
-        <article class="place">
-          <img src="img/luxor.jpg" alt="أعمدة معبد في الأقصر وقت الشروق" loading="lazy" />
-          <div class="place-body">
-            <h3>الأقصر وأسوان</h3>
-            <p>آثار بجد. بنظبط المرشد والمواعيد بحيث تتجنب الشمس والزحمة، وبتنام في مكان قريب من المعابد.</p>
-            <span class="tag">أفضل وقت: نوفمبر – فبراير</span>
-          </div>
-        </article>
+        <article class="place"><img src="img/tbilisi.jpg" alt="تبليسي القديمة عند الغروب" loading="lazy" /><div class="place-body"><h3>تبليسي</h3><p>مدينة تتمشى فيها. أزقة وبيوت بشرفات وحمامات كبريتية، وأسعارها هادية.</p><span class="tag">أفضل وقت: مايو – أكتوبر</span></div></article>
+        <article class="place"><img src="img/santorini.jpg" alt="قرية بيضاء على جرف فوق البحر" loading="lazy" /><div class="place-body"><h3>سانتوريني</h3><p>الغروب هنا هو البرنامج. بنحجزلك إقامة بإطلالة وبنرتب الوقت حوالين الشمس.</p><span class="tag">أفضل وقت: مايو – أكتوبر</span></div></article>
+        <article class="place"><img src="img/phuket.jpg" alt="خليج استوائي بقارب طويل" loading="lazy" /><div class="place-body"><h3>جزر تايلاند</h3><p>مياه فيروزية وجبال خضرا. بنظبط الجزر اللي تستاهل ومواعيد الزحمة.</p><span class="tag">أفضل وقت: نوفمبر – أبريل</span></div></article>
       </div>
     </div>
   </section>
@@ -174,7 +149,7 @@
           <li>مش بنبعت رسائل تسويقية على رقمك.</li>
           <li>بتقدر تلغي العرض من غير أي التزام.</li>
         </ul>
-        <p class="request-phone">أو كلّمنا على <a href="tel:+201000000000" dir="ltr">0100 000 0000</a></p>
+        <p class="request-phone">أو كلّمنا على <a href="tel:+10000000000" dir="ltr">+000 000 0000</a></p>
       </div>
 
       <form class="request-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -194,10 +169,10 @@
           <label for="q-package">الباقة اللي تهمك</label>
           <select id="q-package" name="package">
             <option value="">لسه مش محدد — رشحولي</option>
-            <option>شرم الشيخ — 4 أيام</option>
-            <option>دهب — 3 أيام</option>
-            <option>سيوة — 3 أيام</option>
-            <option>الأقصر وأسوان — 5 أيام</option>
+            <option>دبي — 4 أيام</option>
+            <option>تبليسي — 5 أيام</option>
+            <option>جزر تايلاند — 6 أيام</option>
+            <option>سانتوريني — 5 أيام</option>
             <option>إسطنبول — 5 أيام</option>
             <option>باقة على مقاسي</option>
           </select>
@@ -249,7 +224,7 @@
         </details>
         <details>
           <summary>بتشتغلوا في أي محافظات؟</summary>
-          <p>الانطلاق من القاهرة والجيزة والإسكندرية. لو من محافظة تانية، بنظبطلك الطيران الداخلي أو القطر ونكتبها في العرض.</p>
+          <p>الانطلاق من أي مدينة تختارها. بنظبطلك الطيران من أقرب مطار ونكتب التفاصيل في العرض.</p>
         </details>
       </div>
     </div>
@@ -260,12 +235,12 @@
   <div class="wrap foot-row">
     <div>
       <p class="foot-brand">مسار — سفر وسياحة</p>
-      <p class="foot-note">القاهرة · ترخيص سياحي رقم 0000 · هذا موقع تجريبي (ديمو) لعرض شكل القالب.</p>
+      <p class="foot-note">ترخيص سياحي رقم 0000 (حط رقم ترخيصك) · هذا موقع تجريبي (ديمو) لعرض شكل القالب.</p>
     </div>
     <div class="foot-links">
       <a href="#packages">الباقات</a>
       <a href="#request">اطلب عرض سعر</a>
-      <a href="tel:+201000000000" dir="ltr">0100 000 0000</a>
+      <a href="tel:+10000000000" dir="ltr">+000 000 0000</a>
     </div>
   </div>
 </footer>

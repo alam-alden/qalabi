@@ -2,70 +2,37 @@
 
 const FORM_KEY = '5540ae43-bff3-4137-b36d-840a585f30c6'; // مفتاح Web3Forms — بدّله بمفتاحك
 
+const CURRENCY = '$'; // غيّر العملة من هنا حسب سوقك
+
 const PACKAGES = [
   {
-    id: 'sharm',
-    title: 'شرم الشيخ',
-    type: 'sea',
-    typeLabel: 'بحر',
-    days: '4 أيام / 3 ليالٍ',
-    price: 6900,
-    img: 'img/hero.jpg',
-    blurb: 'فندق 5 نجوم على البحر في خليج نعمة، إفطار مفتوح، وانتقالات من وإلى المطار. يوم سفاري بالعربيات في الصحرا مشمول.',
-    facts: ['فندق 5 نجوم', 'إفطار + عشا', 'سفاري مشمولة'],
-    formLabel: 'شرم الشيخ — 4 أيام',
+    id: 'dubai', title: 'دبي', type: 'city', typeLabel: 'مدن', days: '4 أيام / 3 ليالٍ', price: 650, img: 'img/dubai.jpg',
+    blurb: 'فندق وسط المدينة، استقبال في المطار، جولة في الأبراج والمرسى بقارب تقليدي، ووقت حر للتسوق. المواصلات الداخلية مشمولة.',
+    facts: ['فندق وسط المدينة', 'جولة بقارب', 'مواصلات مشمولة'], formLabel: 'دبي — 4 أيام',
   },
   {
-    id: 'dahab',
-    title: 'دهب',
-    type: 'sea',
-    typeLabel: 'بحر',
-    days: '3 أيام / ليلتان',
-    price: 4300,
-    img: 'img/dahab.jpg',
-    blurb: 'نُزُل على اللاجون مباشرة، والغطس من الشاطئ. رحلة للبلو هول ووادي الجمال اختيارية، ومناسبة للعائلات والشباب.',
-    facts: ['على اللاجون', 'غطس من الشاطئ', 'فطار مشمول'],
-    formLabel: 'دهب — 3 أيام',
+    id: 'tbilisi', title: 'تبليسي', type: 'city', typeLabel: 'مدن', days: '5 أيام / 4 ليالٍ', price: 420, img: 'img/tbilisi.jpg',
+    blurb: 'بيت قديم في الحي التاريخي، مشي في الأزقة، حمامات كبريتية، ويوم في الجبال. مناسبة للأزواج ومحبي الهدوء.',
+    facts: ['الحي القديم', 'يوم جبلي', 'فطار مشمول'], formLabel: 'تبليسي — 5 أيام',
   },
   {
-    id: 'siwa',
-    title: 'سيوة',
-    type: 'desert',
-    typeLabel: 'صحراء',
-    days: '3 أيام / ليلتان',
-    price: 5100,
-    img: 'img/siwa.jpg',
-    blurb: 'بيت طيني في الواحة، سفاري في الكثبان وقت الغروب، وحمام في عين كليوباترا. رحلة هادية لمحبي المشي والهدوء.',
-    facts: ['سفاري غروب', 'بيت طيني', 'مجموعة صغيرة'],
-    formLabel: 'سيوة — 3 أيام',
+    id: 'phuket', title: 'جزر تايلاند', type: 'sea', typeLabel: 'بحر', days: '6 أيام / 5 ليالٍ', price: 780, img: 'img/phuket.jpg',
+    blurb: 'منتجع على الشاطئ، جولة بين الجزر بقارب طويل، غطس خفيف، وغروب على الخليج. مناسبة للعائلات.',
+    facts: ['منتجع بحري', 'جولة جزر', 'غطس خفيف'], formLabel: 'جزر تايلاند — 6 أيام',
   },
   {
-    id: 'luxor',
-    title: 'الأقصر وأسوان',
-    type: 'history',
-    typeLabel: 'آثار',
-    days: '5 أيام / 4 ليالٍ',
-    price: 9200,
-    img: 'img/luxor.jpg',
-    blurb: 'مرشد آثار معاك طول الرحلة، زيارة الكرنك ووادي الملوك وأبو سمبل، وإقامة قريبة من المعابد بدل ما تضيّع وقت في المواصلات.',
-    facts: ['مرشد آثار', 'تذاكر المعابد', 'قطر داخلي'],
-    formLabel: 'الأقصر وأسوان — 5 أيام',
+    id: 'santorini', title: 'سانتوريني', type: 'sea', typeLabel: 'بحر', days: '5 أيام / 4 ليالٍ', price: 890, img: 'img/santorini.jpg',
+    blurb: 'إقامة على الجرف بإطلالة على البحر، رحلة قارب عند الغروب، وتذوق نبيذ محلي. أنسب وقت: مايو إلى أكتوبر.',
+    facts: ['إطلالة بحرية', 'رحلة غروب', 'تذوق نبيذ'], formLabel: 'سانتوريني — 5 أيام',
   },
   {
-    id: 'istanbul',
-    title: 'إسطنبول',
-    type: 'abroad',
-    typeLabel: 'خارج مصر',
-    days: '5 أيام / 4 ليالٍ',
-    price: 18500,
-    img: 'img/istanbul.jpg',
-    blurb: 'فندق في تقسيم، استقبال في المطار، وبرنامج 3 أيام: السلطان أحمد، البسفور، والسوق المسقوف. الفيزا مشمولة في السعر.',
-    facts: ['تذاكر طيران', 'فندق وسط البلد', 'فيزا مشمولة'],
-    formLabel: 'إسطنبول — 5 أيام',
+    id: 'istanbul', title: 'إسطنبول', type: 'city', typeLabel: 'مدن', days: '5 أيام / 4 ليالٍ', price: 560, img: 'img/istanbul.jpg',
+    blurb: 'فندق في تقسيم، استقبال في المطار، وبرنامج 3 أيام: السلطان أحمد، البسفور، والسوق المسقوف.',
+    facts: ['فندق وسط البلد', 'جولة البسفور', 'استقبال مطار'], formLabel: 'إسطنبول — 5 أيام',
   },
 ];
 
-const TYPE_LABEL = { all: 'كل الأنواع', sea: 'بحر', desert: 'صحراء', history: 'آثار', abroad: 'خارج مصر' };
+const TYPE_LABEL = { all: 'كل الأنواع', sea: 'بحر', city: 'مدن' };
 
 const state = { type: 'all', budget: 999999, people: 2 };
 
@@ -120,10 +87,10 @@ function packageCard(p) {
   const price = document.createElement('div');
   price.className = 'price';
   const strong = document.createElement('strong');
-  strong.textContent = `${money(p.price)} ج.م`;
+  strong.textContent = `${CURRENCY}${money(p.price)}`;
   const span = document.createElement('span');
   span.textContent = state.people > 1
-    ? `للفرد · إجمالي ${money(p.price * state.people)} ج.م لـ${state.people} أفراد`
+    ? `للفرد · إجمالي ${CURRENCY}${money(p.price * state.people)} لـ${state.people} أفراد`
     : 'للفرد';
   price.append(strong, span);
 
@@ -149,7 +116,7 @@ function render() {
   el('empty').hidden = list.length > 0;
   const note = el('result-note');
   const bits = [TYPE_LABEL[state.type]];
-  if (state.budget < 999999) bits.push(`لحد ${money(state.budget)} ج.م للفرد`);
+  if (state.budget < 999999) bits.push(`لحد ${CURRENCY}${money(state.budget)} للفرد`);
   bits.push(`${state.people} ${state.people === 1 ? 'فرد' : 'أفراد'}`);
   note.textContent = list.length
     ? `${list.length} باقة متاحة · ${bits.join(' · ')}`
