@@ -221,24 +221,20 @@ form.addEventListener('submit', async (e) => {
   submit.disabled = true;
   setMsg('بنبعت طلبك…');
 
-  const payload = {
-    access_key: FORM_KEY,
-    subject: 'قالبي — ديمو مكتب سفريات: طلب عرض سعر',
-    from_name: 'قالبي — ديمو مسار',
-    name,
-    phone,
-    package: el('q-package').value || 'لم يُحدد',
-    dates: el('q-date').value.trim() || 'لم يُحدد',
-    travelers: el('q-people').value,
-    notes: el('q-notes').value.trim() || '—',
-  };
+  const fd = new FormData();
+  fd.append('access_key', FORM_KEY);
+  fd.append('subject', 'قالبي — ديمو مكتب سفريات: طلب عرض سعر');
+  fd.append('from_name', 'قالبي — ديمو مسار');
+  fd.append('name', name);
+  fd.append('phone', phone);
+  fd.append('package', el('q-package').value || 'لم يُحدد');
+  fd.append('dates', el('q-date').value.trim() || 'لم يُحدد');
+  fd.append('travelers', el('q-people').value);
+  fd.append('notes', el('q-notes').value.trim() || '—');
 
   try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    // FormData عشان الطلب يبقى simple request من غير preflight
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
     const data = await res.json();
     if (data.success) {
       setMsg('وصلنا طلبك. هنتواصل معاك على نفس الرقم في نفس يوم العمل إن شاء الله.', 'ok');
