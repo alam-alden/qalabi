@@ -53,7 +53,7 @@
   h1 .dim{color:var(--ink-3)}
   .lede{font-size:18.5px;line-height:1.8;color:var(--ink-2);max-width:62ch;margin:0}
   .rate{font-size:13.5px;color:var(--ink-3);margin:20px 0 0}
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:28px}
   .tile{
     display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;
     background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
@@ -211,9 +211,16 @@
       <p class="rate" id="rate-note"></p>
 
       <div class="tiles">
+        <a class="tile" href="#ready">
+          <span>
+            <span class="t-label">قوالب بديمو حي</span>
+            <span class="t-sub">تفتح الديمو وتجرّبه قبل ما تشتري</span>
+          </span>
+          <span class="t-count">6 قوالب</span>
+        </a>
         <a class="tile" href="#websites">
           <span>
-            <span class="t-label">قوالب مواقع</span>
+            <span class="t-label">قوالب مواقع تانية</span>
             <span class="t-sub">مواقع كاملة، جاهزة للنشر على أي هوست</span>
           </span>
           <span class="t-count">3 باكدجات</span>
@@ -291,6 +298,110 @@
           </div>
         </article>
 
+        <article class="pkg">
+          <figure>
+            <img src="img/card-video-studio.jpg" alt="قالب إطار: استوديو إنتاج فيديو بأعمال وخدمات وأسعار" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>إطار — استوديو إنتاج فيديو</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لاستوديو فيديو: أعمال بفلترة، خدمات، أسعار مكتوبة، وطلب عرض سعر في دقيقة.</p>
+            <div class="price">
+              <span class="egp" data-egp="2800" data-usd="52"></span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>أعمال بفلترة</li>
+              <li>أسعار ومدة تسليم</li>
+              <li>طلب عرض سعر</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/video-studio/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="إطار — استوديو إنتاج فيديو">اشتري</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/card-video-pricing.jpg" alt="قالب ميزان: حاسبة أسعار فيديو" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>ميزان — حاسبة أسعار الفيديو</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لمصوّر أو استوديو: حاسبة تعرض السعر بندًا بندًا مع مدة التسليم وحدود ما يشمله السعر.</p>
+            <div class="price">
+              <span class="egp" data-egp="1200" data-usd="22"></span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>حاسبة بنود</li>
+              <li>مدة التسليم</li>
+              <li>عرض سعر</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/video-pricing/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="ميزان — حاسبة أسعار الفيديو">اشتري</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/card-content-factory.jpg" alt="قالب خط: مصنع محتوى للسوشيال ميديا" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>خط — مصنع محتوى للسوشيال</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لخدمة محتوى شهري: خط إنتاج بأربع محطات، باقات بمبدّل، وحجز جلسة تخطيط من الصفحة.</p>
+            <div class="price">
+              <span class="egp" data-egp="2400" data-usd="44"></span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>3 باقات بمبدّل</li>
+              <li>حجز جلسة</li>
+              <li>مواعيد تسليم</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/content-factory/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="خط — مصنع محتوى للسوشيال">اشتري</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <figure>
+            <img src="img/card-influencer-kit.jpg" alt="قالب ليان: ملف إعلامي لصانعة محتوى" loading="lazy">
+          </figure>
+          <div class="body">
+            <div class="head">
+              <h3>ليان — ملف إعلامي لصانعة محتوى</h3>
+              <span class="badge live">ديمو جاهز</span>
+            </div>
+            <p class="for">لصانع محتوى: ملف إعلامي بأرقام الجمهور، قائمة أسعار، حملات سابقة، وحجز حملة.</p>
+            <div class="price">
+              <span class="egp" data-egp="1600" data-usd="30"></span>
+            </div>
+            <ul class="chips">
+              <li>صفحة واحدة</li>
+              <li>ملف إعلامي</li>
+              <li>قائمة أسعار</li>
+              <li>حجز حملة</li>
+            </ul>
+            <div class="cta">
+              <a class="btn" href="https://qalabi.github.io/qalabi/t/influencer-kit/" target="_blank" rel="noopener">شوف الديمو</a>
+              <a class="btn ghost" href="#buy" data-buy="ليان — ملف إعلامي لصانعة محتوى">اشتري</a>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <div class="buy-box" id="buy">
@@ -304,6 +415,10 @@
           <select id="b-item" name="item">
             <option data-egp="2200" data-usd="40" data-n="ميقات — برامج عمرة وحج"></option>
             <option data-egp="1800" data-usd="35" data-n="مسار — مكتب سفر وسياحة"></option>
+            <option data-egp="2800" data-usd="52" data-n="إطار — استوديو إنتاج فيديو"></option>
+            <option data-egp="1200" data-usd="22" data-n="ميزان — حاسبة أسعار الفيديو"></option>
+            <option data-egp="2400" data-usd="44" data-n="خط — مصنع محتوى للسوشيال"></option>
+            <option data-egp="1600" data-usd="30" data-n="ليان — ملف إعلامي لصانعة محتوى"></option>
           </select>
           <button class="btn" type="submit">ابعت الطلب</button>
           <p class="msg" id="buy-msg" hidden></p>
@@ -635,7 +750,7 @@
         <li>
           <span class="n">2</span>
           <h3>تدفع</h3>
-          <p>لما نفتح، بتدفع من لينك دفع آمن جنب كل منتج، بالسعر المكتوب بالجنيه.</p>
+          <p>لما نفتح، بتدفع من لينك دفع آمن جنب كل منتج، بالسعر المكتوب جنب المنتج، وتقدر تغيّر العملة من فوق.</p>
         </li>
         <li>
           <span class="n">3</span>

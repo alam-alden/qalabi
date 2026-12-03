@@ -33,7 +33,7 @@ influencer-kit/
 الأعمدة (`bars`) عرضها بنسبة مئوية في `style` داخل `index.html`:
 
 ```html
-<li><span class="bar-name">السعودية</span><span class="bar"><i style="width:34%"></i></span><span class="bar-val">34%</span></li>
+<li><span class="bar-name">الدولة الأولى</span><span class="bar"><i style="width:34%"></i></span><span class="bar-val">34%</span></li>
 ```
 
 غيّر `width` و`bar-val` معًا. لا حاجة لجافاسكريبت.
