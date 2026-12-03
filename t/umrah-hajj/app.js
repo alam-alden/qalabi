@@ -281,7 +281,8 @@ function renderCalc() {
   add(p.name, fmt(perBase));
   add(ROOMS[state.room].label, `${state.room === 'quad' ? 'السعر الأساسي' : '+ ' + Math.round((ROOMS[state.room].mult - 1) * 100) + '٪'}`);
   if (addonPer) add('تمديد المدينة 3 أيام', fmt(addonPer));
-  add('التأشيرة والتنقلات', 'مشمولة');
+  add('التنقلات', 'مشمولة');
+  add('ملف التأشيرة', 'بنجهّزه معاك');
 
   const taken = p.seatsTotal - p.seatsLeft;
   $('sum-seats-text').innerHTML = `<span>متبقي ${p.seatsLeft} من ${p.seatsTotal} مكان</span><span>${p.depart}</span>`;
