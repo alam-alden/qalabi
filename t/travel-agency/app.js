@@ -201,53 +201,33 @@ function setMsg(text, kind) {
   msg.className = `form-msg${kind ? ` ${kind}` : ''}`;
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+// الفورم بيتبعت POST عادي على Web3Forms (من غير fetch) عشان يشتغل على أي دومين من غير مشاكل CORS.
+// التحقق بيحصل هنا، ولو المدخلات تمام بنسيب المتصفح يبعت الفورم ويرجع تاني على ?sent=1
+form.addEventListener('submit', (e) => {
   const name = el('q-name').value.trim();
   const phone = el('q-phone').value.trim();
   const digits = phone.replace(/\D/g, '');
 
   if (name.length < 2) {
+    e.preventDefault();
     setMsg('اكتب اسمك الأول على الأقل.', 'err');
     el('q-name').focus();
     return;
   }
   if (digits.length < 8) {
+    e.preventDefault();
     setMsg('رقم الموبايل مش مكتمل. اكتبه بالكامل عشان نقدر نكلمك.', 'err');
     el('q-phone').focus();
     return;
   }
-
-  submit.disabled = true;
   setMsg('بنبعت طلبك…');
-
-  const fd = new FormData();
-  fd.append('access_key', FORM_KEY);
-  fd.append('subject', 'قالبي — ديمو مكتب سفريات: طلب عرض سعر');
-  fd.append('from_name', 'قالبي — ديمو مسار');
-  fd.append('name', name);
-  fd.append('phone', phone);
-  fd.append('package', el('q-package').value || 'لم يُحدد');
-  fd.append('dates', el('q-date').value.trim() || 'لم يُحدد');
-  fd.append('travelers', el('q-people').value);
-  fd.append('notes', el('q-notes').value.trim() || '—');
-
-  try {
-    // FormData عشان الطلب يبقى simple request من غير preflight
-    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
-    const data = await res.json();
-    if (data.success) {
-      setMsg('وصلنا طلبك. هنتواصل معاك على نفس الرقم في نفس يوم العمل إن شاء الله.', 'ok');
-      form.reset();
-    } else {
-      throw new Error(data.message || 'فشل الإرسال');
-    }
-  } catch (err) {
-    setMsg('مقدرناش نبعت الطلب دلوقتي. جرّب تاني، أو كلّمنا على 0100 000 0000.', 'err');
-    console.error(err);
-  } finally {
-    submit.disabled = false;
-  }
 });
+
+// بعد ما Web3Forms يرجّع الزائر على ?sent=1 بنعرض رسالة تأكيد
+if (location.search.includes('sent=1')) {
+  setMsg('وصلنا طلبك. هنتواصل معاك على نفس الرقم في نفس يوم العمل إن شاء الله.', 'ok');
+  const y = form.getBoundingClientRect().top + window.scrollY - 80;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
 
 render();

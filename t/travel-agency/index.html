@@ -177,7 +177,11 @@
         <p class="request-phone">أو كلّمنا على <a href="tel:+201000000000" dir="ltr">0100 000 0000</a></p>
       </div>
 
-      <form class="request-form" id="quote-form" novalidate>
+      <form class="request-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="5540ae43-bff3-4137-b36d-840a585f30c6" />
+        <input type="hidden" name="subject" value="قالبي — ديمو مكتب سفريات: طلب عرض سعر" />
+        <input type="hidden" name="from_name" value="قالبي — ديمو مسار" />
+        <input type="hidden" name="redirect" value="https://qalabi.github.io/qalabi/t/travel-agency/?sent=1" />
         <div class="field">
           <label for="q-name">الاسم</label>
           <input id="q-name" name="name" type="text" required placeholder="اسمك الكريم" />
