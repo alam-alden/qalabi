@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مائدة — قالب موقع مطعم</title>
+<meta name="description" content="مائدة: قالب صفحة واحدة لمطعم. قائمة طعام بفلترة وبحث، مواعيد العمل مع حالة مفتوح الآن، وطلب حجز طاولة. بيانات تجريبية.">
+<meta name="theme-color" content="#0b6b4d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b4d'/%3E%3Cpath d='M10 7v8a3 3 0 0 0 3 3v7M13 7v8M16 7v8M22 7c-3 2-3 8 0 11v7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">ديمو قالب: الأطباق والمواعيد بيانات تجريبية، بدّلها بقائمة مطعمك.</div>
+<header class="head"><div class="wrap head-row">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 7v8a3 3 0 0 0 3 3v7M13 7v8M16 7v8M22 7c-3 2-3 8 0 11v7"/></svg></span>مائدة</a>
+  <nav class="nav" aria-label="أقسام الصفحة"><a href="#menu">القائمة</a><a href="#hours">المواعيد</a><a href="#book">احجز طاولة</a><a href="#faq">أسئلة</a></nav>
+  <a class="btn" href="#book">احجز طاولة</a>
+</div></header>
+<main id="top">
+<section class="hero" style="border-top:0"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">مطعم عائلي</p>
+    <h1>أكل بيتي، وقائمة واضحة قبل ما تيجي.</h1>
+    <p class="lead">شوف القائمة وفلتر بالقسم أو دوّر باسم الطبق، وابعت طلب حجز طاولة في دقيقة. المطعم يرد ويأكد.</p>
+    <div class="actions"><a class="btn" href="#menu">شوف القائمة</a><a class="btn line" href="#book">احجز طاولة</a></div>
+  </div>
+  <aside class="status" aria-live="polite">
+    <span id="openNow" class="open no">—</span>
+    <p id="openTxt" class="sub" style="margin:8px 0 0"></p>
+    <ul id="week"></ul>
+  </aside>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <h2>القائمة</h2><p class="sub">اختار القسم أو دوّر باسم الطبق. الأوصاف تجريبية.</p>
+  <input class="search" id="q" type="search" placeholder="دوّر باسم الطبق" aria-label="بحث في القائمة">
+  <div class="chips" id="catChips" role="group" aria-label="أقسام القائمة"></div>
+  <div class="grid" id="menuGrid"></div>
+  <p class="note" style="margin-top:14px">لو عندك حساسية من أي مكوّن، اسأل المطعم قبل الطلب. الوسوم هنا للتسهيل وليست ضمانًا.</p>
+</div></section>
+
+<section id="hours"><div class="wrap">
+  <h2>الموقع والتواصل</h2>
+  <div class="grid">
+    <div class="card"><h3>العنوان</h3><p>اكتب عنوان المطعم هنا، وعلامة مميزة قريبة.</p></div>
+    <div class="card"><h3>الجلوس</h3><p>اكتب هنا عدد الأماكن وهل فيه قعدة عائلات أو أماكن خارجية.</p></div>
+    <div class="card"><h3>التواصل</h3><p>حط وسيلة التواصل اللي بترد عليها. الصفحة دي مش بتبعت أي حاجة لوحدها.</p></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2>احجز طاولة</h2>
+  <p class="sub">املا الطلب، والصفحة تجهّز لك رسالة تنسخها وتبعتها للمطعم. مفيش دفع ولا حجز أوتوماتيك، والمطعم هو اللي يأكد.</p>
+  <form class="req" id="reqForm" novalidate>
+    <label>اليوم<select id="fDay"></select></label>
+    <label>الوقت<select id="fTime"></select></label>
+    <label>عدد الأفراد<select id="fN"></select></label>
+    <label>الاسم<input id="fName" autocomplete="name" required></label>
+    <label>وسيلة التواصل اللي تفضلها<input id="fContact" placeholder="رقم موبايل أو بريد" autocomplete="off" required></label>
+    <label>ملاحظة (اختياري)<textarea id="fNote" rows="3" placeholder="مثال: عندنا طفل، أو مناسبة"></textarea></label>
+    <button class="btn" type="submit">جهّز رسالة الحجز</button>
+  </form>
+  <div id="reqOut" class="out" hidden></div>
+  <p class="note" style="margin-top:14px">الصفحة دي لا ترسل أي بيانات لأي مكان، وكل اللي بتكتبه يفضل على جهازك.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>لازم أحجز قبل ما آجي؟</summary><p>مش لازم في الأيام الهادية، لكن الحجز أضمن في الزحمة والمناسبات.</p></details>
+  <details><summary>الأكل حلال؟</summary><p>اكتب هنا مصدر اللحوم وطريقة الذبح اللي تثبتها فعلًا، أو شيل السؤال لو مش هتقدر تثبت.</p></details>
+  <details><summary>فيه توصيل؟</summary><p>اكتب هنا هل فيه توصيل وإزاي بيتم الطلب في مطعمك.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">مائدة — قالب من <a href="https://qalabi.github.io/qalabi/">قالبي</a>.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
