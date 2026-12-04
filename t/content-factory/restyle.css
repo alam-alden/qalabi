@@ -1,0 +1,13 @@
+/* flat system */
+:root{--paper:#ffffff;--paper-2:#f4f6f8;--white:#f4f6f8;--ink:#1a1d21;--ink-2:#5b6470;--ink-3:#7a8591;--accent:#0b6b4d;--accent-2:#095a40;--accent-soft:#e7f3ee;--line:#dde2e8;--line-2:#c9d0d8;--ok:#0b6b4d}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important;line-height:1.6;background-image:none!important}
+h1,h2,h3,h4{letter-spacing:0!important}
+h1{font-size:clamp(1.4rem,3vw,1.9rem)!important;line-height:1.35!important}
+:root{--r:10px;--radius:10px;--shadow:none;--shadow-soft:none}
+*{box-shadow:none!important;text-shadow:none!important}
+input,select,textarea{border-radius:8px}
+.btn,button.btn,a.btn{border-radius:8px}
+.btn-primary,.btn.primary,.btn--primary,.primary{color:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#12161a;--paper-2:#1b2127;--white:#1b2127;--ink:#e8ebee;--ink-2:#9aa4af;--ink-3:#7a8591;--accent:#4cc79a;--accent-2:#3fb088;--accent-soft:#1b2a25;--line:#2a323a;--line-2:#3a444e;--ok:#4cc79a;color-scheme:dark}.btn-primary,.btn.primary,.primary{color:#0b1410}}
+
+@media(prefers-color-scheme:dark){}

@@ -1,0 +1,13 @@
+/* flat system */
+:root{--ink:#1a1d21;--ink-2:#5b6470;--ink-3:#7a8591;--sea:#0b6b4d;--sea-deep:#095a40;--sand:#ffffff;--sand-2:#f4f6f8;--sun:#0b6b4d;--white:#f4f6f8;--line:#dde2e8}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important;line-height:1.6;background-image:none!important}
+h1,h2,h3,h4{letter-spacing:0!important}
+h1{font-size:clamp(1.4rem,3vw,1.9rem)!important;line-height:1.35!important}
+:root{--r:10px;--radius:10px;--shadow:none;--shadow-soft:none}
+*{box-shadow:none!important;text-shadow:none!important}
+input,select,textarea{border-radius:8px}
+.btn,button.btn,a.btn{border-radius:8px}
+.btn-primary,.btn.primary,.btn--primary,.primary{color:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ebee;--ink-2:#9aa4af;--ink-3:#7a8591;--sea:#4cc79a;--sea-deep:#3fb088;--sand:#12161a;--sand-2:#1b2127;--sun:#4cc79a;--white:#1b2127;--line:#2a323a;color-scheme:dark}.btn-primary,.btn.primary,.primary{color:#0b1410}}
+.search-card,.chip,.package,.empty,.why-list li,.request-form{background:var(--card)!important}
+@media(prefers-color-scheme:dark){}
