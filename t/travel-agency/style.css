@@ -1,4 +1,4 @@
-/* مسار — قالب مكتب سفريات. بدون أي طلبات خارجية: خطوط النظام فقط. */
+/* رحلة — قالب مكتب سفريات. بدون أي طلبات خارجية: خطوط النظام فقط. */
 
 :root{
   --ink:#0f2b3d;
@@ -170,7 +170,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .place-body p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px}
 .tag{font-size:12.5px;font-weight:700;color:var(--sea-deep);background:#e6f3f4;padding:4px 10px;border-radius:999px}
 
-/* ---------- ليه مسار ---------- */
+/* ---------- ليه رحلة ---------- */
 .why{background:linear-gradient(180deg,var(--sand) 0%,#f2ebdd 100%)}
 .why-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:start}
 .why-copy h2{margin:0 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.8px}
